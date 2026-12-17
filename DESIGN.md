@@ -44,8 +44,11 @@ apps update to the new release tag. An update overwrites local edits.
   show on the page and on glass. Do not stack two of them.
 - The state colors are `destructive`, `success`, `warning` and `info`. Each has three
   tokens: the color itself for text and icons, `-foreground` for text on a solid fill, and
-  `-subtle` for a pale fill with `foreground` text on it. `destructive` is for errors and
-  for actions that delete or cannot be undone.
+  `-subtle` for a pale fill with `foreground` text on it.
+  - `destructive`: an error, or an action that deletes or cannot be undone.
+  - `warning`: something works now but needs attention, such as a date that comes close.
+  - `success`: a result that is done or passed.
+  - `info`: a neutral fact or a change to know about.
 - Text links are `link` (the ink) with an underline. The underline marks the link, not a
   color.
 - `overlay` is the layer behind a dialog, sheet or drawer, set by the components.
@@ -54,7 +57,8 @@ apps update to the new release tag. An update overwrites local edits.
   `light-dark()`, and `color-scheme` picks one: without a stored choice the page follows
   the system setting. Set `data-theme="light"` or `data-theme="dark"` on `<html>` to
   choose a theme; the tokens switch, the markup does not change. Set it on `<html>` only:
-  on a part of the page the colors do not switch. `dark:` utilities match only
+  the Vite and Next builds turn `light-dark()` into a fallback that switches only on the
+  root, so on a nested element the colors stay and only the `dark:` utilities change. `dark:` utilities match only
   `data-theme="dark"`, so an app sets `data-theme` on `<html>` before first paint,
   including when it follows the system. Never write `dark:` overrides for colors that a
   token already covers.
