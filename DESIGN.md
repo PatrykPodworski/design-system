@@ -107,10 +107,12 @@ apps update to the new release tag. An update overwrites local edits.
 - Buttons, badges and fields are flat. A main button has one light line on its top edge,
   set by the component.
 - `backlight` puts soft light behind a page. Put it first in a parent with
-  `relative isolate min-h-svh` that holds the whole page, once per page. A page with a hero uses `moving` (pink and violet).
-  A page for reading, such as an article or documentation, uses `still` (violet only).
-  An app screen for work has no light.
-- The light has no pause button. With `prefers-reduced-motion` it does not move.
+  `relative isolate min-h-svh` that holds the whole page, once per page. A page with a
+  hero uses `hero` (pink and violet). A page for reading, such as an article or
+  documentation, uses `reading` (violet only). An app screen for work has no light.
+- The light comes only from the corners of the window: pink from the top right, violet
+  from the bottom left. It does not move, scroll or repeat, and it never has a round
+  outline.
 - With `prefers-reduced-transparency` or `prefers-contrast: more` glass is solid. The
   theme does this.
 
@@ -159,7 +161,7 @@ Pick the component by job:
 | App navigation                          | `sidebar`, `breadcrumb`, `tabs`                         |
 | Grouped content                         | `card`; `item` for rows in a list                       |
 | Numbers over time, a split              | `chart` in a `card`                                     |
-| Light behind a page                     | `backlight` (`moving`, `still`)                         |
+| Light behind a page                     | `backlight` (`hero`, `reading`)                         |
 | Status label, count                     | `badge` (`success`, `warning`, `info`, `destructive`)   |
 | Message inside the page                 | `alert` (the same four states)                          |
 | Short confirmation after an action      | `toast`                                                 |

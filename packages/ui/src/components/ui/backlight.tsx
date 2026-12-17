@@ -2,40 +2,29 @@ import * as React from "react"
 import { cn } from "cn"
 
 type BacklightProps = React.ComponentProps<"div"> & {
-  /** `moving` for a page with a hero, `still` for a page for reading. */
-  variant?: "moving" | "still"
+  /** `hero` for a page with a hero, `reading` for a page for reading. */
+  variant?: "hero" | "reading"
 }
 
 /**
- * Soft light behind a page, so that glass has something to show. Put it first in
- * a parent with `relative isolate min-h-svh`. Each light is a layer larger than the page,
- * so it can move without showing an edge, and it repeats on a long page.
+ * Soft light from the corners of the window, so that glass has something to show.
+ * Put it first in a parent with `relative isolate min-h-svh`. It stays in place
+ * when the page scrolls.
  */
-function Backlight({
-  className,
-  variant = "moving",
-  ...props
-}: BacklightProps) {
+function Backlight({ className, variant = "hero", ...props }: BacklightProps) {
   return (
     <div
       aria-hidden
       data-slot="backlight"
       data-variant={variant}
       className={cn(
-        "pointer-events-none absolute inset-0 -z-10 overflow-clip rounded-[inherit] *:absolute *:-inset-48 *:[background-size:100%_76rem] *:[background-position:0_12rem] print:hidden",
+        "pointer-events-none fixed inset-0 -z-10 *:absolute *:inset-0 print:hidden",
         className
       )}
       {...props}
     >
-      {variant === "moving" && (
-        <div className="backlight-pink motion-safe:animate-backlight-1" />
-      )}
-      <div
-        className={cn(
-          "backlight-violet",
-          variant === "moving" && "motion-safe:animate-backlight-2"
-        )}
-      />
+      {variant === "hero" && <div className="backlight-pink" />}
+      <div className="backlight-violet" />
     </div>
   )
 }

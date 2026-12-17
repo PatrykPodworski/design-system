@@ -44,9 +44,7 @@
           "text-3xl--letter-spacing": "-0.018em",
           "text-4xl--letter-spacing": "-0.02em",
           "text-5xl--letter-spacing": "-0.022em",
-          "text-6xl--letter-spacing": "-0.022em",
-          "animate-backlight-1": "backlight-drift 4.7s ease-in-out infinite,\n    backlight-sway 3.1s ease-in-out infinite alternate",
-          "animate-backlight-2": "backlight-drift 5.9s ease-in-out -2s infinite reverse,\n    backlight-sway 3.7s ease-in-out -1.1s infinite alternate-reverse"
+          "text-6xl--letter-spacing": "-0.022em"
         }
       },
       "css": {
@@ -153,44 +151,13 @@
           "box-shadow": "var(--tw-inset-shadow, 0 0 #0000), var(--tw-inset-ring-shadow, 0 0 #0000), var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)",
           "backdrop-filter": "blur(18px) saturate(180%)"
         },
-        "@utility backlight-violet": {
-          "--backlight-fade": "color-mix(in oklab, var(--backlight-2) 62%, transparent), color-mix(in oklab, var(--backlight-2) 48%, transparent) 25%, color-mix(in oklab, var(--backlight-2) 24%, transparent) 50%, color-mix(in oklab, var(--backlight-2) 7%, transparent) 75%, transparent",
-          "background-image": "radial-gradient( 42rem 17rem at calc(6% + 12rem) 54rem, var(--backlight-fade) ), radial-gradient( 19rem 30rem at calc(6% + 5rem) 40rem, var(--backlight-fade) ), radial-gradient( 26rem 13rem at calc(6% + 28rem) 62rem, var(--backlight-fade) )"
-        },
         "@utility backlight-pink": {
           "--backlight-fade": "color-mix(in oklab, var(--backlight-1) 62%, transparent), color-mix(in oklab, var(--backlight-1) 48%, transparent) 25%, color-mix(in oklab, var(--backlight-1) 24%, transparent) 50%, color-mix(in oklab, var(--backlight-1) 7%, transparent) 75%, transparent",
-          "background-image": "radial-gradient( 40rem 16rem at calc(88% - 14rem) 20rem, var(--backlight-fade) ), radial-gradient( 20rem 29rem at calc(88% - 3rem) 34rem, var(--backlight-fade) ), radial-gradient( 24rem 12rem at calc(88% - 30rem) 13rem, var(--backlight-fade) )"
+          "background-image": "radial-gradient( min(52rem, 110vw) 22rem at calc(100% - 4rem) -4rem, var(--backlight-fade) ), radial-gradient( min(22rem, 60vw) 38rem at calc(100% + 3rem) 6rem, var(--backlight-fade) )"
         },
-        "@keyframes backlight-drift": {
-          "0%": {
-            "translate": "0 0"
-          },
-          "22%": {
-            "translate": "-7rem 3rem"
-          },
-          "41%": {
-            "translate": "-3rem -5rem"
-          },
-          "63%": {
-            "translate": "3rem 5rem"
-          },
-          "82%": {
-            "translate": "5rem -2rem"
-          },
-          "100%": {
-            "translate": "0 0"
-          }
-        },
-        "@keyframes backlight-sway": {
-          "from": {
-            "transform": "translate(3rem, -3rem)"
-          },
-          "50%": {
-            "transform": "translate(-1rem, 4rem)"
-          },
-          "to": {
-            "transform": "translate(-5rem, -2rem)"
-          }
+        "@utility backlight-violet": {
+          "--backlight-fade": "color-mix(in oklab, var(--backlight-2) 62%, transparent), color-mix(in oklab, var(--backlight-2) 48%, transparent) 25%, color-mix(in oklab, var(--backlight-2) 24%, transparent) 50%, color-mix(in oklab, var(--backlight-2) 7%, transparent) 75%, transparent",
+          "background-image": "radial-gradient( min(56rem, 120vw) 20rem at 3rem calc(100% + 3rem), var(--backlight-fade) ), radial-gradient( min(20rem, 55vw) 40rem at -3rem calc(100% - 7rem), var(--backlight-fade) )"
         },
         "@layer base": {
           "button:not(:disabled), [role=\"button\"]:not(:disabled)": {

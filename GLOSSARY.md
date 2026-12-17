@@ -17,5 +17,5 @@ The see-through surface of a box that holds content, with a bright edge and a so
 _Avoid_: frosted, blur, glassmorphism
 
 **Backlight**:
-The soft pink and violet light behind a page.
+The soft pink and violet light that comes from the corners of the window, behind a page.
 _Avoid_: gradient background, glow, blobs

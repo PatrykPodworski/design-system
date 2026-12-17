@@ -11,7 +11,7 @@ This replaces the choice of Onest in ADR 0001. IBM Plex Mono stays. It also ends
 - **Ink:** neutral or violet. Neutral looked weak in dark mode.
 - **Font:** Nunito, Inter and SF Pro. SF Pro may not be used on the web under its license.
 - **Glass buttons:** tried and rejected as too much. Buttons, badges and fields are flat.
-- **Light behind the page:** still or moving. It moves only behind a hero, and not at all with reduced motion.
+- **Light behind the page:** only from the corners of the window, and still. We tried moving light in the prototype and left it out of the first version.
 - **Illustrations:** three rounds of generated pictures were rejected. A hero shows a part of the product.
 
 ## Consequences
