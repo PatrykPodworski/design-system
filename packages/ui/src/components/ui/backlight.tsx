@@ -8,7 +8,7 @@ type BacklightProps = React.ComponentProps<"div"> & {
 
 /**
  * Soft light behind a page, so that glass has something to show. Put it first in
- * a parent with `relative isolate`. Each light is a layer larger than the page,
+ * a parent with `relative isolate min-h-svh`. Each light is a layer larger than the page,
  * so it can move without showing an edge, and it repeats on a long page.
  */
 function Backlight({

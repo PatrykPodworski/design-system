@@ -150,7 +150,7 @@ export function Showcase({ framework }: { framework: string }) {
   return (
     <TooltipProvider>
       <Toaster>
-        <div className="relative isolate">
+        <div className="relative isolate min-h-svh">
           <Backlight />
           <main className="mx-auto flex max-w-5xl flex-col gap-16 p-6 md:p-10">
             <div className="sticky top-3 z-10 flex items-center justify-between rounded-4xl glass-floating py-2 ps-5 pe-2 print:static">

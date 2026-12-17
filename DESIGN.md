@@ -107,7 +107,7 @@ apps update to the new release tag. An update overwrites local edits.
 - Buttons, badges and fields are flat. A main button has one light line on its top edge,
   set by the component.
 - `backlight` puts soft light behind a page. Put it first in a parent with
-  `relative isolate`, once per page. A page with a hero uses `moving` (pink and violet).
+  `relative isolate min-h-svh` that holds the whole page, once per page. A page with a hero uses `moving` (pink and violet).
   A page for reading, such as an article or documentation, uses `still` (violet only).
   An app screen for work has no light.
 - The light has no pause button. With `prefers-reduced-motion` it does not move.
@@ -117,7 +117,8 @@ apps update to the new release tag. An update overwrites local edits.
 ## Paper and PDF
 
 - Paper is solid white, also when the app is dark, and has no light behind it. Boxes get a
-  pale violet tint, because white glass does not show on white. The theme does this in
+  pale violet tint and a thin line, because white glass does not show on white and the page
+  margin cuts soft shadows off. The theme does this in
   `@media print`.
 - A box stays on one page. The glass utilities set `break-inside: avoid`.
 
