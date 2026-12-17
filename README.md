@@ -29,7 +29,7 @@ Nothing is published to npm: the CLI copies the source files into your project.
 
    This repository tests the theme and components with `vite`, `next` and `astro`.
 
-2. Add the theme (colors, radius, shadow, the Onest, Cutive and IBM Plex Mono fonts)
+2. Add the theme (colors, radius, glass, the Nunito and IBM Plex Mono fonts)
    and the components you need:
 
    ```bash
@@ -56,12 +56,10 @@ pnpm dlx shadcn@latest list PatrykPodworski/design-system
 
 ### Fonts
 
-The theme installs three font items:
+The theme installs two font items:
 
-- `font-onest`: Onest (`@fontsource-variable/onest`) as `--font-sans`, the default for
+- `font-nunito`: Nunito (`@fontsource-variable/nunito`) as `--font-sans`, the default for
   all text.
-- `font-cutive`: Cutive (`@fontsource/cutive`) as `--font-serif`, for display text
-  through the `font-serif` utility. It does not change the default font.
 - `font-ibm-plex-mono`: IBM Plex Mono (`@fontsource/ibm-plex-mono`, weights 400, 500
   and 600) as `--font-mono`, for code through the `font-mono` utility. It does not
   change the default font.
@@ -144,6 +142,26 @@ setting, even before any script runs. To choose a theme, set `data-theme="light"
 the attribute before first paint, also when the app follows the system setting. With
 `next-themes`, pass `attribute="data-theme"`.
 
+### Upgrade from Onest and yellow
+
+Older releases had a yellow main color, solid surfaces, and the Onest and Cutive fonts.
+The theme now has a soft pink main color, a violet ink, glass surfaces and Nunito.
+[ADR 0002](docs/adr/0002-soft-pink-glass-and-nunito.md) says why. To upgrade a project:
+
+1. Add the theme and every component the project uses with the new tag and `--overwrite`.
+   Do both in one step: the new components use utilities that only the new theme has
+   (`glass`, `glass-floating`, `bg-success-subtle`).
+2. From the main CSS file delete the `@import` lines of `@fontsource-variable/onest` and
+   `@fontsource/cutive`, `--font-serif` and `--shadow-popover`. Remove both packages from
+   `package.json`. The CLI cannot remove them.
+3. Replace `font-serif` with `font-semibold`, `font-medium` with `font-semibold` or
+   nothing, and `shadow-popover` with `glass-floating`.
+4. Remove borders, rings and shadows that the project adds to cards and tables. Glass has
+   its own edge.
+5. `muted`, `secondary`, `accent` and `border` are transparent now. Where a fill must hide
+   what is under it, such as a sticky table header, use `card` or `glass-floating`.
+6. Put `backlight` behind landing pages and articles, as [DESIGN.md](DESIGN.md) says.
+
 ### Upgrade from the `.dark` class
 
 Older releases switched dark mode with a `.dark` class. The theme no longer uses that
@@ -161,17 +179,15 @@ class. To upgrade a project:
 ### Upgrade from Inter
 
 Older releases installed Inter through the `font-inter` item. The theme now installs
-Onest and IBM Plex Mono instead. To upgrade a project:
+Nunito and IBM Plex Mono instead. To upgrade a project:
 
-1. Add the theme with the new tag and `--overwrite`. The CLI installs `font-onest` and
+1. Add the theme with the new tag and `--overwrite`. The CLI installs `font-nunito` and
    `font-ibm-plex-mono` and sets `--font-sans` and `--font-mono`.
 2. Delete the `@import "@fontsource-variable/inter";` line from the main CSS file, and
    remove `@fontsource-variable/inter` from `package.json`.
-3. Update the components with the new tag and `--overwrite`. Menus, popovers, dialogs,
-   sheets, drawers and toasts use the new `shadow-popover` and `bg-overlay` utilities,
-   which the new theme defines.
-4. Check screens with dense text: Onest is slightly smaller and narrower than Inter, so
-   line breaks can change.
+3. Update the components with the new tag and `--overwrite`. They use the `glass` and
+   `bg-overlay` utilities, which the new theme defines.
+4. Check screens with dense text, because line breaks can change.
 
 ## Repository layout
 

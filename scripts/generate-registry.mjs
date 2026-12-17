@@ -99,14 +99,53 @@ function readBlock(css, selector) {
   )
 }
 
+// Reads a nested rule (`@media`, `@utility`, `@keyframes`) as the object the CLI expects:
+// declarations by property, inner rules by selector.
+function readRule(css, start) {
+  const rule = {}
+  let position = css.indexOf("{", start) + 1
+  for (;;) {
+    const rest = css.slice(position)
+    const token = /^\s*(?:(\})|([^{};]+)([{;]))/.exec(rest)
+    if (!token) throw new Error("globals.css: a rule does not end")
+    position += token[0].length
+    if (token[1]) return { rule, end: position }
+    const text = token[2].trim().replace(/\s+/g, " ")
+    if (token[3] === ";") {
+      const colon = text.indexOf(":")
+      rule[text.slice(0, colon)] = text.slice(colon + 1).trim()
+    } else {
+      const inner = readRule(css, position - 1)
+      rule[text] = inner.rule
+      position = inner.end
+    }
+  }
+}
+
+// The at-rules of the look: print and accessibility settings, glass, the moving light.
+function readAtRules(source) {
+  const css = source.replace(/\/\*[\s\S]*?\*\//g, "")
+  const headers = css.matchAll(/^(@(?:media|utility|keyframes) [^{]+?)\s*\{/gm)
+  return Object.fromEntries(
+    [...headers].map((match) => [match[1], readRule(css, match.index).rule])
+  )
+}
+
 // Color mappings that `shadcn init` does not create.
-const OWN_COLORS = new Set(["--color-link", "--color-overlay"])
+const OWN_COLORS = new Set([
+  "--color-link",
+  "--color-overlay",
+  "--color-destructive-foreground",
+  "--color-destructive-subtle",
+  ...["success", "warning", "info"].flatMap((name) =>
+    ["", "-foreground", "-subtle"].map((suffix) => `--color-${name}${suffix}`)
+  ),
+])
 
 function buildTheme() {
   const css = readFileSync(`${SRC}/styles/globals.css`, "utf8")
   // `color-*` mappings are created by `shadcn init`, so the theme item does not
-  // repeat them. `color-link` and `color-overlay` are not in that set, so the theme
-  // ships them.
+  // repeat them. The theme ships the ones in `OWN_COLORS`.
   // Font variables come from the font items.
   const fontVariables = fonts.map(({ font }) => font.variable)
   const theme = Object.fromEntries(
@@ -135,7 +174,7 @@ function buildTheme() {
     name: "theme",
     type: "registry:theme",
     title: "Theme",
-    description: "Color, radius and font tokens of the design system.",
+    description: "Color, radius, glass and font tokens of the design system.",
     registryDependencies: fonts.map(({ name }) => address(name)),
     cssVars: { theme },
     css: {
@@ -143,6 +182,7 @@ function buildTheme() {
       ...Object.fromEntries(
         themeSelectors.map((selector) => [selector, readBlock(css, selector)])
       ),
+      ...readAtRules(css),
       "@layer base": {
         'button:not(:disabled), [role="button"]:not(:disabled)': {
           cursor: "pointer",
@@ -155,36 +195,17 @@ function buildTheme() {
 // Every font variable the theme defines comes from one of these items.
 const fonts = [
   {
-    name: "font-onest",
+    name: "font-nunito",
     type: "registry:font",
-    title: "Onest",
-    description: "Onest as the sans-serif font for all UI text.",
+    title: "Nunito",
+    description: "Nunito as the sans-serif font for all text.",
     font: {
-      family: "'Onest Variable', sans-serif",
+      family: "'Nunito Variable', sans-serif",
       provider: "google",
-      import: "Onest",
+      import: "Nunito",
       variable: "--font-sans",
       subsets: ["latin", "latin-ext"],
-      dependency: "@fontsource-variable/onest",
-    },
-  },
-  {
-    name: "font-cutive",
-    type: "registry:font",
-    title: "Cutive",
-    description: "Cutive as the serif font for display text.",
-    font: {
-      family: "'Cutive', serif",
-      provider: "google",
-      import: "Cutive",
-      variable: "--font-serif",
-      weight: ["400"],
-      subsets: ["latin"],
-      dependency: "@fontsource/cutive",
-      // Without a selector the CLI rewrites the consumer's `html { @apply font-sans }`
-      // to the font installed last. An empty selector adds no base rule, so Onest stays
-      // the default and Cutive applies only through `font-serif`.
-      selector: "",
+      dependency: "@fontsource-variable/nunito",
     },
   },
   {
@@ -201,7 +222,9 @@ const fonts = [
       weight: ["400", "500", "600"],
       subsets: ["latin", "latin-ext"],
       dependency: "@fontsource/ibm-plex-mono",
-      // The same reason as Cutive: it applies only through `font-mono`.
+      // Without a selector the CLI rewrites the consumer's `html { @apply font-sans }`
+      // to the font installed last. An empty selector adds no base rule, so Nunito stays
+      // the default and IBM Plex Mono applies only through `font-mono`.
       selector: "",
     },
   },
