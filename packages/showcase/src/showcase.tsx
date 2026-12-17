@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { BellIcon, InfoIcon, MoreHorizontalIcon } from "lucide-react"
+import { BellIcon, MoreHorizontalIcon } from "lucide-react"
 
 import {
   Accordion,
@@ -20,12 +20,8 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "@workspace/ui/components/alert-dialog"
-import {
-  Alert,
-  AlertDescription,
-  AlertTitle,
-} from "@workspace/ui/components/alert"
 import { Avatar, AvatarFallback } from "@workspace/ui/components/avatar"
+import { Backlight } from "@workspace/ui/components/backlight"
 import { Badge } from "@workspace/ui/components/badge"
 import { Button } from "@workspace/ui/components/button"
 import { Calendar } from "@workspace/ui/components/calendar"
@@ -117,6 +113,9 @@ import {
   TooltipTrigger,
 } from "@workspace/ui/components/tooltip"
 
+import { AlertStates } from "./alert-states"
+import { ChartKinds } from "./chart-kinds"
+
 const fruits = [
   { label: "Apple", value: "apple" },
   { label: "Banana", value: "banana" },
@@ -124,10 +123,10 @@ const fruits = [
 ]
 
 const invoices = [
-  { id: "INV-001", status: "Paid", amount: "$250.00" },
-  { id: "INV-002", status: "Pending", amount: "$150.00" },
-  { id: "INV-003", status: "Unpaid", amount: "$350.00" },
-]
+  { id: "INV-001", status: "Paid", tone: "success", amount: "$250.00" },
+  { id: "INV-002", status: "Pending", tone: "warning", amount: "$150.00" },
+  { id: "INV-003", status: "Unpaid", tone: "destructive", amount: "$350.00" },
+] as const
 
 function Section({
   title,
@@ -138,7 +137,7 @@ function Section({
 }) {
   return (
     <section className="flex flex-col gap-4">
-      <h2 className="text-sm font-medium text-muted-foreground">{title}</h2>
+      <h2 className="text-2xl font-semibold">{title}</h2>
       <div className="flex flex-wrap items-start gap-3">{children}</div>
     </section>
   )
@@ -151,276 +150,294 @@ export function Showcase({ framework }: { framework: string }) {
   return (
     <TooltipProvider>
       <Toaster>
-        <main className="mx-auto flex max-w-5xl flex-col gap-10 p-6 md:p-10">
-          <header className="flex flex-col gap-2">
-            <h1 className="font-heading text-3xl font-semibold">
-              Design system
-            </h1>
-            <p className="text-muted-foreground">
-              Reference app: {framework}. Press <Kbd>d</Kbd> to toggle dark
-              mode.
-            </p>
-          </header>
-
-          <Section title="Typography">
-            <div className="flex flex-col gap-2">
-              <p className="font-serif text-3xl">Cutive for display text</p>
-              <p>Onest for body text, labels and controls.</p>
-              <p className="font-mono text-sm">
-                IBM Plex Mono for code: pnpm registry:check
+        <div className="relative isolate min-h-svh">
+          <Backlight />
+          <main className="mx-auto flex max-w-5xl flex-col gap-16 p-6 md:p-10">
+            <div className="sticky top-3 z-10 flex items-center justify-between rounded-4xl glass-floating py-2 ps-5 pe-2 print:static">
+              <span className="font-semibold">Design system</span>
+              <Button size="sm">Install</Button>
+            </div>
+            <header className="flex flex-col gap-4 pt-6">
+              <h1 className="text-4xl font-semibold text-balance md:text-5xl">
+                One look for every page
+              </h1>
+              <p className="text-lg text-muted-foreground">
+                Reference app: {framework}. Press <Kbd>d</Kbd> to toggle dark
+                mode.
               </p>
-            </div>
-          </Section>
+            </header>
 
-          <Section title="Buttons">
-            <Button>Default</Button>
-            <Button variant="secondary">Secondary</Button>
-            <Button variant="outline">Outline</Button>
-            <Button variant="ghost">Ghost</Button>
-            <Button variant="destructive">Destructive</Button>
-            <Button variant="link">Link</Button>
-            <Button disabled>Disabled</Button>
-            <Button size="icon" aria-label="Notifications">
-              <BellIcon />
-            </Button>
-          </Section>
+            <Section title="Typography">
+              <div className="flex flex-col gap-2">
+                <p className="text-3xl font-semibold">Nunito for headings</p>
+                <p>Nunito for body text, labels and controls.</p>
+                <p className="font-mono text-sm">
+                  IBM Plex Mono for code: pnpm registry:check
+                </p>
+              </div>
+            </Section>
 
-          <Section title="Badges and avatars">
-            <Badge>Default</Badge>
-            <Badge variant="secondary">Secondary</Badge>
-            <Badge variant="outline">Outline</Badge>
-            <Badge variant="destructive">Destructive</Badge>
-            <Avatar>
-              <AvatarFallback>DS</AvatarFallback>
-            </Avatar>
-            <Spinner />
-          </Section>
+            <Section title="Buttons">
+              <Button>Default</Button>
+              <Button variant="secondary">Secondary</Button>
+              <Button variant="outline">Outline</Button>
+              <Button variant="ghost">Ghost</Button>
+              <Button variant="destructive">Destructive</Button>
+              <Button variant="link">Link</Button>
+              <Button disabled>Disabled</Button>
+              <Button size="xl">Extra large</Button>
+              <Button size="icon" aria-label="Notifications">
+                <BellIcon />
+              </Button>
+            </Section>
 
-          <Section title="Alert">
-            <Alert className="max-w-lg">
-              <InfoIcon />
-              <AlertTitle>Heads up</AlertTitle>
-              <AlertDescription>
-                Theme tokens come from one globals.css shared by all apps.
-              </AlertDescription>
-            </Alert>
-          </Section>
+            <Section title="Badges and avatars">
+              <Badge>Default</Badge>
+              <Badge variant="secondary">Secondary</Badge>
+              <Badge variant="outline">Outline</Badge>
+              <Badge variant="success">Success</Badge>
+              <Badge variant="warning">Warning</Badge>
+              <Badge variant="info">Info</Badge>
+              <Badge variant="destructive">Destructive</Badge>
+              <Avatar>
+                <AvatarFallback>DS</AvatarFallback>
+              </Avatar>
+              <Spinner />
+            </Section>
 
-          <Section title="Form controls">
-            <div className="grid w-full max-w-sm gap-4">
-              <div className="grid gap-2">
-                <Label htmlFor="email">Email</Label>
-                <Input id="email" type="email" placeholder="name@example.com" />
-              </div>
-              <div className="grid gap-2">
-                <Label htmlFor="message">Message</Label>
-                <Textarea id="message" placeholder="Type a message" />
-              </div>
-              <Select items={fruits}>
-                <SelectTrigger className="w-full">
-                  <SelectValue placeholder="Pick a fruit" />
-                </SelectTrigger>
-                <SelectContent>
-                  {fruits.map((fruit) => (
-                    <SelectItem key={fruit.value} value={fruit.value}>
-                      {fruit.label}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-              <div className="flex items-center gap-2">
-                <Checkbox id="terms" />
-                <Label htmlFor="terms">Accept terms</Label>
-              </div>
-              <div className="flex items-center gap-2">
-                <Switch id="notifications" defaultChecked />
-                <Label htmlFor="notifications">Notifications</Label>
-              </div>
-              <RadioGroup defaultValue="comfortable">
+            <Section title="Alert">
+              <AlertStates />
+            </Section>
+
+            <Section title="Form controls">
+              <div className="grid w-full max-w-sm gap-4">
+                <div className="grid gap-2">
+                  <Label htmlFor="email">Email</Label>
+                  <Input
+                    id="email"
+                    type="email"
+                    placeholder="name@example.com"
+                  />
+                </div>
+                <div className="grid gap-2">
+                  <Label htmlFor="message">Message</Label>
+                  <Textarea id="message" placeholder="Type a message" />
+                </div>
+                <Select items={fruits}>
+                  <SelectTrigger className="w-full">
+                    <SelectValue placeholder="Pick a fruit" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {fruits.map((fruit) => (
+                      <SelectItem key={fruit.value} value={fruit.value}>
+                        {fruit.label}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
                 <div className="flex items-center gap-2">
-                  <RadioGroupItem value="comfortable" id="r1" />
-                  <Label htmlFor="r1">Comfortable</Label>
+                  <Checkbox id="terms" />
+                  <Label htmlFor="terms">Accept terms</Label>
                 </div>
                 <div className="flex items-center gap-2">
-                  <RadioGroupItem value="compact" id="r2" />
-                  <Label htmlFor="r2">Compact</Label>
+                  <Switch id="notifications" defaultChecked />
+                  <Label htmlFor="notifications">Notifications</Label>
                 </div>
-              </RadioGroup>
-              <Slider defaultValue={[40]} max={100} />
-              <Progress value={60} />
-              <ToggleGroup defaultValue={["bold"]}>
-                <ToggleGroupItem value="bold">Bold</ToggleGroupItem>
-                <ToggleGroupItem value="italic">Italic</ToggleGroupItem>
-                <ToggleGroupItem value="underline">Underline</ToggleGroupItem>
-              </ToggleGroup>
-            </div>
-            <Calendar
-              mode="single"
-              selected={date}
-              onSelect={setDate}
-              className="rounded-xl border"
-            />
-          </Section>
+                <RadioGroup defaultValue="comfortable">
+                  <div className="flex items-center gap-2">
+                    <RadioGroupItem value="comfortable" id="r1" />
+                    <Label htmlFor="r1">Comfortable</Label>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <RadioGroupItem value="compact" id="r2" />
+                    <Label htmlFor="r2">Compact</Label>
+                  </div>
+                </RadioGroup>
+                <Slider defaultValue={[40]} max={100} />
+                <Progress value={60} />
+                <ToggleGroup defaultValue={["bold"]}>
+                  <ToggleGroupItem value="bold">Bold</ToggleGroupItem>
+                  <ToggleGroupItem value="italic">Italic</ToggleGroupItem>
+                  <ToggleGroupItem value="underline">Underline</ToggleGroupItem>
+                </ToggleGroup>
+              </div>
+              <Card size="sm">
+                <CardContent>
+                  <Calendar mode="single" selected={date} onSelect={setDate} />
+                </CardContent>
+              </Card>
+            </Section>
 
-          <Section title="Overlays">
-            <Dialog>
-              <DialogTrigger render={<Button variant="outline" />}>
-                Dialog
-              </DialogTrigger>
-              <DialogContent>
-                <DialogHeader>
-                  <DialogTitle>Edit profile</DialogTitle>
-                  <DialogDescription>
-                    Change your profile details here.
-                  </DialogDescription>
-                </DialogHeader>
-                <Input placeholder="Display name" />
-                <DialogFooter>
-                  <Button>Save</Button>
-                </DialogFooter>
-              </DialogContent>
-            </Dialog>
-            <AlertDialog>
-              <AlertDialogTrigger render={<Button variant="outline" />}>
-                Alert dialog
-              </AlertDialogTrigger>
-              <AlertDialogContent>
-                <AlertDialogHeader>
-                  <AlertDialogTitle>Delete the project?</AlertDialogTitle>
-                  <AlertDialogDescription>
-                    This cannot be undone.
-                  </AlertDialogDescription>
-                </AlertDialogHeader>
-                <AlertDialogFooter>
-                  <AlertDialogCancel>Cancel</AlertDialogCancel>
-                  <AlertDialogAction>Delete</AlertDialogAction>
-                </AlertDialogFooter>
-              </AlertDialogContent>
-            </AlertDialog>
-            <Sheet>
-              <SheetTrigger render={<Button variant="outline" />}>
-                Sheet
-              </SheetTrigger>
-              <SheetContent>
-                <SheetHeader>
-                  <SheetTitle>Settings</SheetTitle>
-                  <SheetDescription>A panel from the side.</SheetDescription>
-                </SheetHeader>
-              </SheetContent>
-            </Sheet>
-            <Popover>
-              <PopoverTrigger render={<Button variant="outline" />}>
-                Popover
-              </PopoverTrigger>
-              <PopoverContent>
-                <PopoverHeader>
-                  <PopoverTitle>Dimensions</PopoverTitle>
-                  <PopoverDescription>Set the layer size.</PopoverDescription>
-                </PopoverHeader>
-              </PopoverContent>
-            </Popover>
-            <Tooltip>
-              <TooltipTrigger render={<Button variant="outline" />}>
-                Tooltip
-              </TooltipTrigger>
-              <TooltipContent>Tooltip text</TooltipContent>
-            </Tooltip>
-            <DropdownMenu>
-              <DropdownMenuTrigger
-                render={<Button variant="outline" size="icon" />}
-                aria-label="More"
+            <Section title="Overlays">
+              <Dialog>
+                <DialogTrigger render={<Button variant="outline" />}>
+                  Dialog
+                </DialogTrigger>
+                <DialogContent>
+                  <DialogHeader>
+                    <DialogTitle>Edit profile</DialogTitle>
+                    <DialogDescription>
+                      Change your profile details here.
+                    </DialogDescription>
+                  </DialogHeader>
+                  <Input placeholder="Display name" />
+                  <DialogFooter>
+                    <Button>Save</Button>
+                  </DialogFooter>
+                </DialogContent>
+              </Dialog>
+              <AlertDialog>
+                <AlertDialogTrigger render={<Button variant="outline" />}>
+                  Alert dialog
+                </AlertDialogTrigger>
+                <AlertDialogContent>
+                  <AlertDialogHeader>
+                    <AlertDialogTitle>Delete the project?</AlertDialogTitle>
+                    <AlertDialogDescription>
+                      This cannot be undone.
+                    </AlertDialogDescription>
+                  </AlertDialogHeader>
+                  <AlertDialogFooter>
+                    <AlertDialogCancel>Cancel</AlertDialogCancel>
+                    <AlertDialogAction>Delete</AlertDialogAction>
+                  </AlertDialogFooter>
+                </AlertDialogContent>
+              </AlertDialog>
+              <Sheet>
+                <SheetTrigger render={<Button variant="outline" />}>
+                  Sheet
+                </SheetTrigger>
+                <SheetContent>
+                  <SheetHeader>
+                    <SheetTitle>Settings</SheetTitle>
+                    <SheetDescription>A panel from the side.</SheetDescription>
+                  </SheetHeader>
+                </SheetContent>
+              </Sheet>
+              <Popover>
+                <PopoverTrigger render={<Button variant="outline" />}>
+                  Popover
+                </PopoverTrigger>
+                <PopoverContent>
+                  <PopoverHeader>
+                    <PopoverTitle>Dimensions</PopoverTitle>
+                    <PopoverDescription>Set the layer size.</PopoverDescription>
+                  </PopoverHeader>
+                </PopoverContent>
+              </Popover>
+              <Tooltip>
+                <TooltipTrigger render={<Button variant="outline" />}>
+                  Tooltip
+                </TooltipTrigger>
+                <TooltipContent>Tooltip text</TooltipContent>
+              </Tooltip>
+              <DropdownMenu>
+                <DropdownMenuTrigger
+                  render={<Button variant="outline" size="icon" />}
+                  aria-label="More"
+                >
+                  <MoreHorizontalIcon />
+                </DropdownMenuTrigger>
+                <DropdownMenuContent>
+                  <DropdownMenuItem>Profile</DropdownMenuItem>
+                  <DropdownMenuItem>Settings</DropdownMenuItem>
+                  <DropdownMenuSeparator />
+                  <DropdownMenuItem variant="destructive">
+                    Log out
+                  </DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
+              <Button
+                variant="outline"
+                onClick={() =>
+                  toast.add({
+                    title: "Saved",
+                    description: "Your changes were saved.",
+                  })
+                }
               >
-                <MoreHorizontalIcon />
-              </DropdownMenuTrigger>
-              <DropdownMenuContent>
-                <DropdownMenuItem>Profile</DropdownMenuItem>
-                <DropdownMenuItem>Settings</DropdownMenuItem>
-                <DropdownMenuSeparator />
-                <DropdownMenuItem variant="destructive">
-                  Log out
-                </DropdownMenuItem>
-              </DropdownMenuContent>
-            </DropdownMenu>
-            <Button
-              variant="outline"
-              onClick={() =>
-                toast.add({
-                  title: "Saved",
-                  description: "Your changes were saved.",
-                })
-              }
-            >
-              Toast
-            </Button>
-          </Section>
+                Toast
+              </Button>
+            </Section>
 
-          <Section title="Card, tabs and accordion">
-            <Card className="w-full max-w-sm">
-              <CardHeader>
-                <CardTitle>Card title</CardTitle>
-                <CardDescription>Card description</CardDescription>
-              </CardHeader>
-              <CardContent className="flex flex-col gap-2">
-                <Skeleton className="h-4 w-3/4" />
-                <Skeleton className="h-4 w-1/2" />
-              </CardContent>
-              <CardFooter>
-                <Button className="w-full">Action</Button>
-              </CardFooter>
-            </Card>
-            <Tabs defaultValue="account" className="w-full max-w-sm">
-              <TabsList>
-                <TabsTrigger value="account">Account</TabsTrigger>
-                <TabsTrigger value="password">Password</TabsTrigger>
-              </TabsList>
-              <TabsContent value="account" className="p-2 text-sm">
-                Account settings.
-              </TabsContent>
-              <TabsContent value="password" className="p-2 text-sm">
-                Password settings.
-              </TabsContent>
-            </Tabs>
-            <Accordion className="w-full max-w-sm">
-              <AccordionItem value="one">
-                <AccordionTrigger>
-                  Which frameworks are supported?
-                </AccordionTrigger>
-                <AccordionContent>Vite, Next.js and Astro.</AccordionContent>
-              </AccordionItem>
-              <AccordionItem value="two">
-                <AccordionTrigger>Where does the theme live?</AccordionTrigger>
-                <AccordionContent>
-                  packages/ui/src/styles/globals.css
-                </AccordionContent>
-              </AccordionItem>
-            </Accordion>
-          </Section>
+            <Section title="Card, tabs and accordion">
+              <Card className="w-full max-w-sm">
+                <CardHeader>
+                  <CardTitle>Card title</CardTitle>
+                  <CardDescription>Card description</CardDescription>
+                </CardHeader>
+                <CardContent className="flex flex-col gap-2">
+                  <Skeleton className="h-4 w-3/4" />
+                  <Skeleton className="h-4 w-1/2" />
+                </CardContent>
+                <CardFooter>
+                  <Button className="w-full">Action</Button>
+                </CardFooter>
+              </Card>
+              <Tabs defaultValue="account" className="w-full max-w-sm">
+                <TabsList>
+                  <TabsTrigger value="account">Account</TabsTrigger>
+                  <TabsTrigger value="password">Password</TabsTrigger>
+                </TabsList>
+                <TabsContent value="account" className="p-2 text-sm">
+                  Account settings.
+                </TabsContent>
+                <TabsContent value="password" className="p-2 text-sm">
+                  Password settings.
+                </TabsContent>
+              </Tabs>
+              <Accordion className="w-full max-w-sm">
+                <AccordionItem value="one">
+                  <AccordionTrigger>
+                    Which frameworks are supported?
+                  </AccordionTrigger>
+                  <AccordionContent>Vite, Next.js and Astro.</AccordionContent>
+                </AccordionItem>
+                <AccordionItem value="two">
+                  <AccordionTrigger>
+                    Where does the theme live?
+                  </AccordionTrigger>
+                  <AccordionContent>
+                    packages/ui/src/styles/globals.css
+                  </AccordionContent>
+                </AccordionItem>
+              </Accordion>
+            </Section>
 
-          <Separator />
+            <Section title="Charts">
+              <ChartKinds />
+            </Section>
 
-          <Section title="Table">
-            <Table>
-              <TableHeader>
-                <TableRow>
-                  <TableHead>Invoice</TableHead>
-                  <TableHead>Status</TableHead>
-                  <TableHead className="text-right">Amount</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {invoices.map((invoice) => (
-                  <TableRow key={invoice.id}>
-                    <TableCell className="font-medium">{invoice.id}</TableCell>
-                    <TableCell>{invoice.status}</TableCell>
-                    <TableCell className="text-right">
-                      {invoice.amount}
-                    </TableCell>
+            <Separator />
+
+            <Section title="Table">
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>Invoice</TableHead>
+                    <TableHead>Status</TableHead>
+                    <TableHead className="text-right">Amount</TableHead>
                   </TableRow>
-                ))}
-              </TableBody>
-            </Table>
-          </Section>
-        </main>
+                </TableHeader>
+                <TableBody>
+                  {invoices.map((invoice) => (
+                    <TableRow key={invoice.id}>
+                      <TableCell className="font-semibold">
+                        {invoice.id}
+                      </TableCell>
+                      <TableCell>
+                        <Badge variant={invoice.tone}>{invoice.status}</Badge>
+                      </TableCell>
+                      <TableCell className="text-right tabular-nums">
+                        {invoice.amount}
+                      </TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+            </Section>
+          </main>
+        </div>
       </Toaster>
     </TooltipProvider>
   )

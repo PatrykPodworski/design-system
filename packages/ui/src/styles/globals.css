@@ -1,8 +1,7 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
-@import "@fontsource-variable/onest";
-@import "@fontsource/cutive";
+@import "@fontsource-variable/nunito";
 @import "@fontsource/ibm-plex-mono/400.css";
 @import "@fontsource/ibm-plex-mono/500.css";
 @import "@fontsource/ibm-plex-mono/600.css";
@@ -30,6 +29,17 @@
   --color-ring: var(--ring);
   --color-input: var(--input);
   --color-border: var(--border);
+  --color-info-subtle: var(--info-subtle);
+  --color-info-foreground: var(--info-foreground);
+  --color-info: var(--info);
+  --color-warning-subtle: var(--warning-subtle);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-warning: var(--warning);
+  --color-success-subtle: var(--success-subtle);
+  --color-success-foreground: var(--success-foreground);
+  --color-success: var(--success);
+  --color-destructive-subtle: var(--destructive-subtle);
+  --color-destructive-foreground: var(--destructive-foreground);
   --color-destructive: var(--destructive);
   --color-accent-foreground: var(--accent-foreground);
   --color-accent: var(--accent);
@@ -54,48 +64,112 @@
   --radius-2xl: calc(var(--radius) * 1.8);
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
-  --font-sans: "Onest Variable", sans-serif;
-  --font-serif: "Cutive", serif;
+  --font-sans: "Nunito Variable", sans-serif;
   --font-mono: "IBM Plex Mono", monospace;
-  --shadow-popover: 0 8px 24px -6px oklch(0 0 0 / 0.18);
+  --shadow-edge: inset 0 1px 0 oklch(1 0 none / 55%);
+  --text-sm--letter-spacing: -0.006em;
+  --text-base--letter-spacing: -0.011em;
+  --text-lg--letter-spacing: -0.013em;
+  --text-xl--letter-spacing: -0.014em;
+  --text-2xl--letter-spacing: -0.016em;
+  --text-3xl--letter-spacing: -0.018em;
+  --text-4xl--letter-spacing: -0.02em;
+  --text-5xl--letter-spacing: -0.022em;
+  --text-6xl--letter-spacing: -0.022em;
 }
 
 :root {
   color-scheme: light dark;
-  --background: light-dark(oklch(1 0 0), oklch(0.148 0.004 228.8));
-  --foreground: light-dark(oklch(0.148 0.004 228.8), oklch(0.987 0.002 197.1));
-  --card: light-dark(oklch(1 0 0), oklch(0.218 0.008 223.9));
-  --card-foreground: light-dark(oklch(0.148 0.004 228.8), oklch(0.987 0.002 197.1));
-  --popover: light-dark(oklch(1 0 0), oklch(0.218 0.008 223.9));
-  --popover-foreground: light-dark(oklch(0.148 0.004 228.8), oklch(0.987 0.002 197.1));
-  --primary: light-dark(oklch(0.852 0.199 91.936), oklch(0.795 0.184 86.047));
-  --primary-foreground: light-dark(oklch(0.308 0.075 57.708), oklch(0.308 0.075 57.708));
-  --link: light-dark(oklch(0.535 0.108 91.936), oklch(0.795 0.184 86.047));
-  --secondary: light-dark(oklch(0.967 0.001 286.375), oklch(0.274 0.006 286.033));
-  --secondary-foreground: light-dark(oklch(0.21 0.006 285.885), oklch(0.985 0 0));
-  --muted: light-dark(oklch(0.963 0.002 197.1), oklch(0.275 0.011 216.9));
-  --muted-foreground: light-dark(oklch(0.530 0.021 213.5), oklch(0.723 0.014 214.4));
-  --accent: light-dark(oklch(0.963 0.002 197.1), oklch(0.275 0.011 216.9));
-  --accent-foreground: light-dark(oklch(0.218 0.008 223.9), oklch(0.987 0.002 197.1));
-  --destructive: light-dark(oklch(0.480 0.160 27.325), oklch(0.704 0.191 22.216));
-  --border: light-dark(oklch(0.925 0.005 214.3), oklch(1 0 0 / 10%));
-  --input: light-dark(oklch(0.650 0.005 214.3), oklch(1 0 0 / 35%));
-  --ring: light-dark(oklch(0.580 0.014 214.4), oklch(0.56 0.021 213.5));
-  --chart-1: light-dark(oklch(0.905 0.182 98.111), oklch(0.905 0.182 98.111));
-  --chart-2: light-dark(oklch(0.795 0.184 86.047), oklch(0.795 0.184 86.047));
-  --chart-3: light-dark(oklch(0.681 0.162 75.834), oklch(0.681 0.162 75.834));
-  --chart-4: light-dark(oklch(0.554 0.135 66.442), oklch(0.554 0.135 66.442));
-  --chart-5: light-dark(oklch(0.476 0.114 61.907), oklch(0.476 0.114 61.907));
-  --overlay: oklch(0 0 0 / 50%);
-  --radius: 0.875rem;
-  --sidebar: light-dark(oklch(0.987 0.002 197.1), oklch(0.218 0.008 223.9));
-  --sidebar-foreground: light-dark(oklch(0.148 0.004 228.8), oklch(0.987 0.002 197.1));
-  --sidebar-primary: light-dark(oklch(0.681 0.162 75.834), oklch(0.795 0.184 86.047));
-  --sidebar-primary-foreground: light-dark(oklch(0.308 0.075 57.708), oklch(0.308 0.075 57.708));
-  --sidebar-accent: light-dark(oklch(0.963 0.002 197.1), oklch(0.275 0.011 216.9));
-  --sidebar-accent-foreground: light-dark(oklch(0.218 0.008 223.9), oklch(0.987 0.002 197.1));
-  --sidebar-border: light-dark(oklch(0.925 0.005 214.3), oklch(1 0 0 / 10%));
-  --sidebar-ring: light-dark(oklch(0.580 0.014 214.4), oklch(0.56 0.021 213.5));
+  --background: light-dark(oklch(0.962 0.014 285), oklch(0.19 0.035 285));
+  --foreground: light-dark(oklch(0.26 0.07 285), oklch(0.93 0.02 285));
+  --card: light-dark(oklch(0.992 0.003 285), oklch(0.27 0.045 285));
+  --card-foreground: light-dark(oklch(0.26 0.07 285), oklch(0.93 0.02 285));
+  --popover: light-dark(oklch(0.992 0.003 285), oklch(0.27 0.045 285));
+  --popover-foreground: light-dark(oklch(0.26 0.07 285), oklch(0.93 0.02 285));
+  --primary: light-dark(oklch(0.88 0.085 352), oklch(0.86 0.095 352));
+  --primary-foreground: oklch(0.26 0.07 285);
+  --link: light-dark(oklch(0.26 0.07 285), oklch(0.93 0.02 285));
+  --secondary: light-dark(
+    oklch(0.26 0.07 285 / 10%),
+    oklch(0.93 0.02 285 / 14%)
+  );
+  --secondary-foreground: light-dark(
+    oklch(0.26 0.07 285),
+    oklch(0.93 0.02 285)
+  );
+  --muted: light-dark(oklch(0.26 0.07 285 / 8%), oklch(0.93 0.02 285 / 12%));
+  --muted-foreground: light-dark(oklch(0.46 0.05 285), oklch(0.76 0.04 285));
+  --accent: light-dark(oklch(0.26 0.07 285 / 8%), oklch(0.93 0.02 285 / 12%));
+  --accent-foreground: light-dark(oklch(0.26 0.07 285), oklch(0.93 0.02 285));
+  --destructive: light-dark(oklch(0.52 0.205 25), oklch(0.77 0.15 25));
+  --destructive-foreground: light-dark(oklch(1 0 none), oklch(0.26 0.07 285));
+  --destructive-subtle: light-dark(oklch(0.93 0.055 25), oklch(0.34 0.085 25));
+  --success: light-dark(oklch(0.475 0.14 152), oklch(0.8 0.16 152));
+  --success-foreground: light-dark(oklch(1 0 none), oklch(0.26 0.07 285));
+  --success-subtle: light-dark(oklch(0.92 0.08 152), oklch(0.34 0.075 152));
+  --warning: light-dark(oklch(0.5 0.11 85), oklch(0.87 0.15 92));
+  --warning-foreground: light-dark(oklch(1 0 none), oklch(0.26 0.07 285));
+  --warning-subtle: light-dark(oklch(0.94 0.09 95), oklch(0.36 0.07 90));
+  --info: light-dark(oklch(0.49 0.13 245), oklch(0.8 0.1 240));
+  --info-foreground: light-dark(oklch(1 0 none), oklch(0.26 0.07 285));
+  --info-subtle: light-dark(oklch(0.92 0.05 235), oklch(0.35 0.07 245));
+  --border: light-dark(oklch(0.26 0.07 285 / 12%), oklch(0.93 0.02 285 / 14%));
+  --input: light-dark(oklch(0.26 0.07 285 / 55%), oklch(0.93 0.02 285 / 45%));
+  --ring: light-dark(oklch(0.52 0.12 285), oklch(0.7 0.1 285));
+  --chart-1: light-dark(oklch(0.88 0.085 352), oklch(0.86 0.095 352));
+  --chart-2: light-dark(oklch(0.7 0.12 300), oklch(0.68 0.13 300));
+  --chart-3: light-dark(oklch(0.46 0.12 285), oklch(0.47 0.12 285));
+  --chart-4: light-dark(oklch(0.87 0.05 300), oklch(0.42 0.08 298));
+  --chart-5: light-dark(oklch(0.62 0.03 285), oklch(0.62 0.03 285));
+  --overlay: oklch(0.19 0.035 285 / 45%);
+  --glass: linear-gradient(
+    165deg,
+    light-dark(oklch(1 0 none / 92%), oklch(0.31 0.05 285 / 76%)),
+    light-dark(oklch(1 0 none / 58%), oklch(0.25 0.042 285 / 72%))
+  );
+  --glass-floating: linear-gradient(
+    165deg,
+    light-dark(oklch(1 0 none / 96%), oklch(0.31 0.05 285 / 95%)),
+    light-dark(oklch(1 0 none / 90%), oklch(0.25 0.042 285 / 93%))
+  );
+  --glass-sheen: linear-gradient(
+    165deg,
+    light-dark(oklch(1 0 none / 28%), oklch(1 0 none / 5%)),
+    transparent
+  );
+  --glass-shadow:
+    inset 0 1px 0 light-dark(oklch(1 0 none), oklch(1 0 none / 22%)),
+    inset 0 0 0 1px light-dark(oklch(1 0 none / 70%), oklch(1 0 none / 9%)),
+    0 0 0 1px light-dark(oklch(0.26 0.07 285 / 7%), transparent),
+    0 2px 4px light-dark(oklch(0.26 0.07 285 / 6%), transparent),
+    0 16px 36px -8px
+      light-dark(oklch(0.26 0.07 285 / 20%), oklch(0 0 none / 45%));
+  --backlight-1: light-dark(
+    oklch(0.88 0.085 352 / 26%),
+    oklch(0.86 0.095 352 / 10%)
+  );
+  --backlight-2: light-dark(
+    oklch(0.8 0.09 285 / 22%),
+    oklch(0.5 0.12 285 / 14%)
+  );
+  --radius: 1rem;
+  --sidebar: light-dark(oklch(0.982 0.008 285), oklch(0.225 0.04 285));
+  --sidebar-foreground: light-dark(oklch(0.26 0.07 285), oklch(0.93 0.02 285));
+  --sidebar-primary: light-dark(oklch(0.88 0.085 352), oklch(0.86 0.095 352));
+  --sidebar-primary-foreground: oklch(0.26 0.07 285);
+  --sidebar-accent: light-dark(
+    oklch(0.26 0.07 285 / 8%),
+    oklch(0.93 0.02 285 / 12%)
+  );
+  --sidebar-accent-foreground: light-dark(
+    oklch(0.26 0.07 285),
+    oklch(0.93 0.02 285)
+  );
+  --sidebar-border: light-dark(
+    oklch(0.26 0.07 285 / 12%),
+    oklch(0.93 0.02 285 / 14%)
+  );
+  --sidebar-ring: light-dark(oklch(0.52 0.12 285), oklch(0.7 0.1 285));
 }
 
 [data-theme="light"] {
@@ -104,6 +178,109 @@
 
 [data-theme="dark"] {
   color-scheme: dark;
+}
+
+/* Less see-through or more contrast: glass is solid. */
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --glass: linear-gradient(var(--card) 0 0);
+    --glass-floating: linear-gradient(var(--popover) 0 0);
+  }
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --glass: linear-gradient(var(--card) 0 0);
+    --glass-floating: linear-gradient(var(--popover) 0 0);
+    --border: var(--input);
+  }
+}
+
+/* Paper is white and has no dark theme. White glass would not show on it, so glass is
+   tinted. The page margin cuts a soft shadow off, so glass has a thin line instead. */
+@media print {
+  :root {
+    color-scheme: light;
+    --background: oklch(1 0 none);
+    --glass: linear-gradient(
+      165deg,
+      oklch(0.985 0.006 285),
+      oklch(0.962 0.014 285)
+    );
+    --glass-shadow: inset 0 0 0 1px oklch(0.26 0.07 285 / 9%);
+  }
+  [data-theme] {
+    color-scheme: light;
+  }
+}
+
+/* A box that holds content. It stays on one page of paper. The shadow goes through `--tw-shadow`, so a focus ring adds to it. */
+@utility glass {
+  background-image: var(--glass);
+  break-inside: avoid;
+  --tw-shadow: var(--glass-shadow);
+  box-shadow:
+    var(--tw-inset-shadow, 0 0 #0000), var(--tw-inset-ring-shadow, 0 0 #0000),
+    var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000),
+    var(--tw-shadow);
+}
+
+/* A box with a state color: glass over a `*-subtle` fill. */
+@utility glass-tint {
+  background-image: var(--glass-sheen);
+  break-inside: avoid;
+  --tw-shadow: var(--glass-shadow);
+  box-shadow:
+    var(--tw-inset-shadow, 0 0 #0000), var(--tw-inset-ring-shadow, 0 0 #0000),
+    var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000),
+    var(--tw-shadow);
+}
+
+/* A layer that content scrolls or lies under: a navigation bar, a menu, a dialog. */
+@utility glass-floating {
+  background-image: var(--glass-floating);
+  --tw-shadow: var(--glass-shadow);
+  box-shadow:
+    var(--tw-inset-shadow, 0 0 #0000), var(--tw-inset-ring-shadow, 0 0 #0000),
+    var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000),
+    var(--tw-shadow);
+  backdrop-filter: blur(18px) saturate(180%);
+}
+
+/* Each light is two soft ovals of different sizes that start outside a corner, so no
+   outline or center shows. */
+@utility backlight-pink {
+  --backlight-fade:
+    color-mix(in oklab, var(--backlight-1) 62%, transparent),
+    color-mix(in oklab, var(--backlight-1) 48%, transparent) 25%,
+    color-mix(in oklab, var(--backlight-1) 24%, transparent) 50%,
+    color-mix(in oklab, var(--backlight-1) 7%, transparent) 75%, transparent;
+  background-image:
+    radial-gradient(
+      min(52rem, 110vw) 22rem at calc(100% - 4rem) -4rem,
+      var(--backlight-fade)
+    ),
+    radial-gradient(
+      min(22rem, 60vw) 38rem at calc(100% + 3rem) 6rem,
+      var(--backlight-fade)
+    );
+}
+
+@utility backlight-violet {
+  --backlight-fade:
+    color-mix(in oklab, var(--backlight-2) 62%, transparent),
+    color-mix(in oklab, var(--backlight-2) 48%, transparent) 25%,
+    color-mix(in oklab, var(--backlight-2) 24%, transparent) 50%,
+    color-mix(in oklab, var(--backlight-2) 7%, transparent) 75%, transparent;
+  background-image:
+    radial-gradient(
+      min(56rem, 120vw) 20rem at 3rem calc(100% + 3rem),
+      var(--backlight-fade)
+    ),
+    radial-gradient(
+      min(20rem, 55vw) 40rem at -3rem calc(100% - 7rem),
+      var(--backlight-fade)
+    );
 }
 
 @layer base {

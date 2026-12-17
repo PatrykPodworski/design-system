@@ -1,5 +1,7 @@
 # Onest and IBM Plex Mono replace Inter and the system mono
 
+> The sans font is replaced by [ADR 0002](0002-soft-pink-glass-and-nunito.md). IBM Plex Mono stays.
+
 Inter is the most used UI font (about 50 M monthly npm downloads of `@fontsource-variable/inter` in November 2026), and guides for generated UIs name it as a sign of generic AI output. We want the design system to contain no slop patterns (see GLOSSARY.md), so we chose the sans font in a blind knockout of eight free fonts set in our own components. Onest won and beat Inter in the final. We chose the mono font the same way. IBM Plex Mono won and beat the platform's system mono stack in the final. Both are OFL fonts on Fontsource with Polish diacritics.
 
 ## Considered options
