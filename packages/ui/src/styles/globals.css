@@ -253,6 +253,49 @@
   backdrop-filter: blur(18px) saturate(180%);
 }
 
+/* Each light is a few soft ovals of different sizes, so no outline or center shows. */
+@utility backlight-violet {
+  --backlight-fade:
+    color-mix(in oklab, var(--backlight-2) 62%, transparent),
+    color-mix(in oklab, var(--backlight-2) 48%, transparent) 25%,
+    color-mix(in oklab, var(--backlight-2) 24%, transparent) 50%,
+    color-mix(in oklab, var(--backlight-2) 7%, transparent) 75%, transparent;
+  background-image:
+    radial-gradient(
+      42rem 17rem at calc(6% + 12rem) 54rem,
+      var(--backlight-fade)
+    ),
+    radial-gradient(
+      19rem 30rem at calc(6% + 5rem) 40rem,
+      var(--backlight-fade)
+    ),
+    radial-gradient(
+      26rem 13rem at calc(6% + 28rem) 62rem,
+      var(--backlight-fade)
+    );
+}
+
+@utility backlight-pink {
+  --backlight-fade:
+    color-mix(in oklab, var(--backlight-1) 62%, transparent),
+    color-mix(in oklab, var(--backlight-1) 48%, transparent) 25%,
+    color-mix(in oklab, var(--backlight-1) 24%, transparent) 50%,
+    color-mix(in oklab, var(--backlight-1) 7%, transparent) 75%, transparent;
+  background-image:
+    radial-gradient(
+      40rem 16rem at calc(88% - 14rem) 20rem,
+      var(--backlight-fade)
+    ),
+    radial-gradient(
+      20rem 29rem at calc(88% - 3rem) 34rem,
+      var(--backlight-fade)
+    ),
+    radial-gradient(
+      24rem 12rem at calc(88% - 30rem) 13rem,
+      var(--backlight-fade)
+    );
+}
+
 @keyframes backlight-drift {
   0% {
     translate: 0 0;

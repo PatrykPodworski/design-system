@@ -28,11 +28,11 @@ function Backlight({
       {...props}
     >
       {variant === "moving" && (
-        <div className="bg-[radial-gradient(26rem_24rem_at_calc(88%-9rem)_25rem,var(--backlight-1),transparent)] motion-safe:animate-backlight-1" />
+        <div className="backlight-pink motion-safe:animate-backlight-1" />
       )}
       <div
         className={cn(
-          "bg-[radial-gradient(30rem_26rem_at_calc(6%+10.5rem)_48rem,var(--backlight-2),transparent)]",
+          "backlight-violet",
           variant === "moving" && "motion-safe:animate-backlight-2"
         )}
       />
