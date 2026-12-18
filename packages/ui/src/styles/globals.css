@@ -288,22 +288,6 @@
       0 16px 36px -8px oklch(0 0 none / 45%);
     background-color: var(--deep);
     color: var(--foreground);
-    &
-      [data-slot="badge"]:is(
-        [data-variant="success"],
-        [data-variant="warning"],
-        [data-variant="info"]
-      ) {
-      --foreground: oklch(0.26 0.025 285);
-      --success-subtle: oklch(0.92 0.08 152);
-      --warning-subtle: oklch(0.94 0.09 95);
-      --info-subtle: oklch(0.92 0.05 235);
-    }
-    & [data-slot="badge"][data-variant="destructive"] {
-      --destructive: oklch(0.52 0.205 25);
-      --destructive-foreground: oklch(1 0 none);
-      --destructive-subtle: oklch(0.52 0.205 25);
-    }
   }
   @media (prefers-reduced-transparency: reduce) {
     --glass: linear-gradient(var(--card) 0 0);
@@ -311,6 +295,27 @@
   @media (prefers-contrast: more) {
     --glass: linear-gradient(var(--card) 0 0);
     --border: var(--input);
+  }
+}
+
+/* Badges with a state keep their light colors on the deep color. The rules are not nested
+   in the utility, because the shadcn CLI writes a selector inside its `@media` wrongly. */
+@media screen {
+  .deep
+    [data-slot="badge"]:is(
+      [data-variant="success"],
+      [data-variant="warning"],
+      [data-variant="info"]
+    ) {
+    --foreground: oklch(0.26 0.025 285);
+    --success-subtle: oklch(0.92 0.08 152);
+    --warning-subtle: oklch(0.94 0.09 95);
+    --info-subtle: oklch(0.92 0.05 235);
+  }
+  .deep [data-slot="badge"][data-variant="destructive"] {
+    --destructive: oklch(0.52 0.205 25);
+    --destructive-foreground: oklch(1 0 none);
+    --destructive-subtle: oklch(0.52 0.205 25);
   }
 }
 

@@ -179,18 +179,7 @@
             "--glass": "linear-gradient( 165deg, oklch(1 0 none / 18%), oklch(1 0 none / 11%) )",
             "--glass-shadow": "inset 0 1px 0 oklch(1 0 none / 22%), inset 0 0 0 1px oklch(1 0 none / 9%), 0 16px 36px -8px oklch(0 0 none / 45%)",
             "background-color": "var(--deep)",
-            "color": "var(--foreground)",
-            "& [data-slot=\"badge\"]:is( [data-variant=\"success\"], [data-variant=\"warning\"], [data-variant=\"info\"] )": {
-              "--foreground": "oklch(0.26 0.025 285)",
-              "--success-subtle": "oklch(0.92 0.08 152)",
-              "--warning-subtle": "oklch(0.94 0.09 95)",
-              "--info-subtle": "oklch(0.92 0.05 235)"
-            },
-            "& [data-slot=\"badge\"][data-variant=\"destructive\"]": {
-              "--destructive": "oklch(0.52 0.205 25)",
-              "--destructive-foreground": "oklch(1 0 none)",
-              "--destructive-subtle": "oklch(0.52 0.205 25)"
-            }
+            "color": "var(--foreground)"
           },
           "@media (prefers-reduced-transparency: reduce)": {
             "--glass": "linear-gradient(var(--card) 0 0)"
@@ -198,6 +187,19 @@
           "@media (prefers-contrast: more)": {
             "--glass": "linear-gradient(var(--card) 0 0)",
             "--border": "var(--input)"
+          }
+        },
+        "@media screen": {
+          ".deep [data-slot=\"badge\"]:is( [data-variant=\"success\"], [data-variant=\"warning\"], [data-variant=\"info\"] )": {
+            "--foreground": "oklch(0.26 0.025 285)",
+            "--success-subtle": "oklch(0.92 0.08 152)",
+            "--warning-subtle": "oklch(0.94 0.09 95)",
+            "--info-subtle": "oklch(0.92 0.05 235)"
+          },
+          ".deep [data-slot=\"badge\"][data-variant=\"destructive\"]": {
+            "--destructive": "oklch(0.52 0.205 25)",
+            "--destructive-foreground": "oklch(1 0 none)",
+            "--destructive-subtle": "oklch(0.52 0.205 25)"
           }
         },
         "@layer base": {
