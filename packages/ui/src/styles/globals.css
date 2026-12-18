@@ -2,9 +2,7 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 @import "@fontsource-variable/nunito";
-@import "@fontsource/ibm-plex-mono/400.css";
-@import "@fontsource/ibm-plex-mono/500.css";
-@import "@fontsource/ibm-plex-mono/600.css";
+@import "@fontsource-variable/lilex";
 
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 @source "../../../../apps/**/*.{ts,tsx,astro}";
@@ -66,7 +64,7 @@
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
   --font-sans: "Nunito Variable", sans-serif;
-  --font-mono: "IBM Plex Mono", monospace;
+  --font-mono: "Lilex Variable", monospace;
   --shadow-edge: inset 0 1px 0 oklch(1 0 none / 55%);
   --text-sm--letter-spacing: -0.006em;
   --text-base--letter-spacing: -0.011em;
@@ -217,6 +215,12 @@
   }
 }
 
+/* Browsers turn ligatures off in text with letter spacing. The `text-*` utilities read `--tw-tracking` before the spacing of their size. */
+@utility font-mono {
+  --tw-tracking: 0;
+  letter-spacing: 0;
+}
+
 /* A box that holds content. It stays on one page of paper. The shadow goes through `--tw-shadow`, so a focus ring adds to it. */
 @utility glass {
   background-image: var(--glass);
@@ -329,5 +333,11 @@
   button:not(:disabled),
   [role="button"]:not(:disabled) {
     cursor: pointer;
+  }
+  code,
+  pre,
+  samp {
+    --tw-tracking: 0;
+    letter-spacing: 0;
   }
 }

@@ -188,6 +188,10 @@ function buildTheme() {
         'button:not(:disabled), [role="button"]:not(:disabled)': {
           cursor: "pointer",
         },
+        "code, pre, samp": {
+          "--tw-tracking": "0",
+          "letter-spacing": "0",
+        },
       },
     },
   }
@@ -210,22 +214,21 @@ const fonts = [
     },
   },
   {
-    name: "font-ibm-plex-mono",
+    name: "font-lilex",
     type: "registry:font",
-    title: "IBM Plex Mono",
+    title: "Lilex",
     description:
-      "IBM Plex Mono as the monospace font for code, paths and keys.",
+      "Lilex as the monospace font for code and paths, with coding ligatures.",
     font: {
-      family: "'IBM Plex Mono', monospace",
+      family: "'Lilex Variable', monospace",
       provider: "google",
-      import: "IBM_Plex_Mono",
+      import: "Lilex",
       variable: "--font-mono",
-      weight: ["400", "500", "600"],
       subsets: ["latin", "latin-ext"],
-      dependency: "@fontsource/ibm-plex-mono",
+      dependency: "@fontsource-variable/lilex",
       // Without a selector the CLI rewrites the consumer's `html { @apply font-sans }`
       // to the font installed last. An empty selector adds no base rule, so Nunito stays
-      // the default and IBM Plex Mono applies only through `font-mono`.
+      // the default and Lilex applies only through `font-mono`.
       selector: "",
     },
   },

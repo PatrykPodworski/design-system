@@ -29,7 +29,7 @@ Nothing is published to npm: the CLI copies the source files into your project.
 
    This repository tests the theme and components with `vite`, `next` and `astro`.
 
-2. Add the theme (colors, radius, glass, the Nunito and IBM Plex Mono fonts)
+2. Add the theme (colors, radius, glass, the Nunito and Lilex fonts)
    and the components you need:
 
    ```bash
@@ -60,9 +60,10 @@ The theme installs two font items:
 
 - `font-nunito`: Nunito (`@fontsource-variable/nunito`) as `--font-sans`, the default for
   all text.
-- `font-ibm-plex-mono`: IBM Plex Mono (`@fontsource/ibm-plex-mono`, weights 400, 500
-  and 600) as `--font-mono`, for code through the `font-mono` utility. It does not
-  change the default font.
+- `font-lilex`: Lilex (`@fontsource-variable/lilex`) as `--font-mono`, for code through the
+  `font-mono` utility. It does not change the default font. It has coding ligatures, which
+  show `=>` and `!==` as one sign. Copied text keeps the typed characters. To turn them off
+  for one element, set `font-variant-ligatures: none`.
 
 [DESIGN.md](DESIGN.md) says where each font goes.
 
@@ -142,6 +143,17 @@ setting, even before any script runs. To choose a theme, set `data-theme="light"
 the attribute before first paint, also when the app follows the system setting. With
 `next-themes`, pass `attribute="data-theme"`.
 
+### Upgrade from IBM Plex Mono
+
+Releases up to v0.6.0 had IBM Plex Mono as the code font. The theme now installs Lilex,
+which is based on it and has ligatures.
+[ADR 0005](docs/adr/0005-lilex-with-ligatures.md) says why. To upgrade a project:
+
+1. Add the theme with the new tag and `--overwrite`. The CLI installs `font-lilex` and sets
+   `--font-mono`.
+2. Delete the `@import` line of `@fontsource/ibm-plex-mono` from the main CSS file, and
+   remove the package from `package.json`. The CLI cannot remove them.
+
 ### Upgrade from the light behind the page
 
 Commits between v0.5.0 and v0.6.0 had a `backlight` item and a lighter rose with dark
@@ -194,10 +206,10 @@ class. To upgrade a project:
 ### Upgrade from Inter
 
 Older releases installed Inter through the `font-inter` item. The theme now installs
-Nunito and IBM Plex Mono instead. To upgrade a project:
+Nunito and Lilex instead. To upgrade a project:
 
 1. Add the theme with the new tag and `--overwrite`. The CLI installs `font-nunito` and
-   `font-ibm-plex-mono` and sets `--font-sans` and `--font-mono`.
+   `font-lilex` and sets `--font-sans` and `--font-mono`.
 2. Delete the `@import "@fontsource-variable/inter";` line from the main CSS file, and
    remove `@fontsource-variable/inter` from `package.json`.
 3. Update the components with the new tag and `--overwrite`. They use the `glass` and
