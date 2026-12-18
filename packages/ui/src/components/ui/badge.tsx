@@ -13,7 +13,7 @@ const badgeVariants = cva(
         secondary:
           "bg-secondary text-secondary-foreground [a]:hover:bg-secondary/80",
         destructive:
-          // Solid in light: the pale red is too close to the soft pink of the default badge.
+          // Solid in light: the pale red is too close to the pink of the default badge.
           "bg-[light-dark(var(--destructive),var(--destructive-subtle))] text-[light-dark(var(--destructive-foreground),var(--foreground))] focus-visible:ring-destructive/30",
         success: "bg-success-subtle text-foreground",
         warning: "bg-warning-subtle text-foreground",
