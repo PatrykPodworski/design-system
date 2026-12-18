@@ -34,10 +34,13 @@ apps update to the new release tag. An update overwrites local edits.
 
 - Use semantic tokens only: `background`/`foreground`, `card`, `popover`, `primary`,
   `secondary`, `muted`, `accent`, `destructive`, `success`, `warning`, `info`, `link`,
-  `border`, `input`, `ring`, `overlay`, `chart-1`…`5`, `sidebar-*`. Pair each surface with
+  `border`, `input`, `ring`, `overlay`, `deep`, `chart-1`…`5`, `sidebar-*`. Pair each surface with
   its `-foreground` token.
-- `primary` (rose) marks the one main action of a view and the current selection. Do
-  not use it for large backgrounds or for text.
+- `primary` (a dark rose with white text) marks the one main action of a view and the
+  current selection. Do not use it for large backgrounds or for text. A state that means
+  "nothing chosen yet" is not a selection, so it stays neutral.
+- `deep` (a very dark rose) is the only large area of color. It belongs to the head of a
+  page, see "Glass and the deep color".
 - Text, lines and grays are tones of one ink: a gray with a little violet. There is no
   pure neutral gray, and no second accent color.
 - `secondary`, `muted`, `accent` and `border` are transparent tints of the ink, so they
@@ -58,7 +61,8 @@ apps update to the new release tag. An update overwrites local edits.
   the system setting. Set `data-theme="light"` or `data-theme="dark"` on `<html>` to
   choose a theme; the tokens switch, the markup does not change. Set it on `<html>` only:
   the Vite and Next builds turn `light-dark()` into a fallback that switches only on the
-  root, so on a nested element the colors stay and only the `dark:` utilities change. `dark:` utilities match only
+  root, so on a nested element the colors stay and only the `dark:` utilities change. The `deep`
+  utility is the exception: it sets one value for each token. `dark:` utilities match only
   `data-theme="dark"`, so an app sets `data-theme` on `<html>` before first paint,
   including when it follows the system. Never write `dark:` overrides for colors that a
   token already covers.
@@ -91,34 +95,41 @@ apps update to the new release tag. An update overwrites local edits.
   badges and bars are pills (`rounded-4xl`), cards and tables `rounded-2xl`, fields
   `rounded-md`. Do not change it per use.
 
-## Glass and light
+## Glass and the deep color
 
 - A box that holds content is glass: `card`, `table`, `alert`, `accordion`, `code-block`,
   menus, dialogs and the other floating surfaces. The components set it. In your own
   markup use a utility:
   - `glass` for a box on the page, such as a pane with one number.
   - `glass-tint` over a `bg-*-subtle` fill for a box with a state.
-  - `glass-floating` for a layer that content scrolls or lies under, such as a navigation
-    bar: `sticky top-3 rounded-4xl glass-floating`.
+  - `glass-floating` for a layer that content scrolls or lies under.
 - Glass brings its own fill, edge and shadow. Do not add a border, a ring or a `shadow-*`,
   and do not change its opacity.
 - Never put glass on glass. Inside a card, use space, a `border` line or a `muted` fill.
   A `table`, `alert`, `accordion` or `code-block` inside a `card` drops its own glass.
 - Buttons, badges and fields are flat. A main button has one light line on its top edge,
   set by the component.
-- `backlight` puts soft light behind a page. Put it first in a parent with
-  `relative isolate min-h-svh` that holds the whole page, once per page. A page with a
-  hero uses `hero` (pink and violet). A page for reading, such as an article or
-  documentation, uses `reading` (violet only). An app screen for work has no light.
-- The light comes only from the corners of the window: pink from the top right, violet
-  from the bottom left. It does not move, scroll or repeat, and it never has a round
-  outline.
+- The head of a page is a `page-header`: the title, one or two lines and the main facts on
+  the deep color, from one window edge to the other. It is the same in light and dark. The
+  rest of the page has the plain page color, with no light or gradient behind it.
+- Use one `page-header` per page. A page that is one screen, such as a personal landing page
+  or a "not found" page, has none: the deep color would cover everything.
+- A navigation bar is a `page-bar` above the `page-header`. It has the deep color, with no
+  edge, while the header is in view, and is floating glass after that. Use one bar, not two.
+- The header, the bar and the content share one container width, so they start at the same
+  left edge.
+- On the deep color, components get white text and clear glass from the theme. Badges with a
+  state keep their light colors. An `alert` goes below the header, not in it. Boxes in a
+  diagram keep their light colors too.
+- Filters and other controls for a list sit with the list, not in the header.
+- Items that belong together are one box with `border` lines between them, not a stack of
+  boxes.
 - With `prefers-reduced-transparency` or `prefers-contrast: more` glass is solid. The
   theme does this.
 
 ## Paper and PDF
 
-- Paper is solid white, also when the app is dark, and has no light behind it. Boxes get a
+- Paper is solid white, also when the app is dark, and has no deep color. Boxes get a
   pale violet tint and a thin line, because white glass does not show on white and the page
   margin cuts soft shadows off. The theme does this in
   `@media print`.
@@ -161,7 +172,8 @@ Pick the component by job:
 | App navigation                          | `sidebar`, `breadcrumb`, `tabs`                         |
 | Grouped content                         | `card`; `item` for rows in a list                       |
 | Numbers over time, a split              | `chart` in a `card`                                     |
-| Light behind a page                     | `backlight` (`hero`, `reading`)                         |
+| Head of a page                          | `page-header`                                           |
+| Bar at the top of a page                | `page-bar`, with a `page-header`                        |
 | Status label, count                     | `badge` (`success`, `warning`, `info`, `destructive`)   |
 | Message inside the page                 | `alert` (the same four states)                          |
 | Short confirmation after an action      | `toast`                                                 |
@@ -188,8 +200,8 @@ user no information. Do not build these, even when a request or a reference asks
 
 - **Fake social proof.** Logo marquees, testimonials, star ratings, user counts, and stat
   cards or animated counters without real data behind them.
-- **Decoration.** Gradients, glow or glass beyond what the components and "Glass and
-  light" set, such as gradient text, glass buttons or extra lights; emoji in headings, buttons, badges or icons; thick colored left
+- **Decoration.** Gradients, glow or glass beyond what the components and "Glass and the
+  deep color" set, such as gradient text, glass buttons or light behind a page; emoji in headings, buttons, badges or icons; thick colored left
   borders on cards and alerts; pulsing status dots with no live status behind them;
   shimmer or sparkle effects.
 - **Layout tropes.** An eyebrow pill above a headline ("New: v2.0"); bento grids; rows of
@@ -202,13 +214,15 @@ user no information. Do not build these, even when a request or a reference asks
 ## Accessibility
 
 - Text contrast at least 4.5:1, large text and UI parts at least 3:1. Measured on the
-  current theme (WCAG 2 ratio, light / dark), each time on the worst part of the surface,
-  with the light behind it:
+  current theme (WCAG 2 ratio, light / dark), each time on the worst part of the surface:
   - `foreground` on the page (11.9 / 11.1), on glass (14.1 / 11.0), on a floating layer
     over any picture (12.7 / 9.2), on `muted` (10.2 / 7.9).
   - `muted-foreground` on the page (5.4 / 6.3), on glass (6.4 / 6.3), on a floating layer
     (5.8 / 5.3), on `muted` (4.6 / 4.5).
-  - `primary-foreground` on `primary` (10.5 / 9.9), on its hover fill (9.1 / 8.5).
+  - `primary-foreground` on `primary` (4.9 / 4.9), on its hover fill (6.2 / 6.2).
+  - On the deep color, the same in both themes: `foreground` (14.4, on glass 9.2),
+    `muted-foreground` (9.0, on glass 6.3, on `muted` on glass 4.9), each state color as
+    text on glass (≥ 5.0), `input` (4.3), `ring` (9.2).
   - `secondary-foreground` on `secondary` (9.8 / 7.5).
   - `destructive`, `success`, `warning` and `info` as text on the page, glass and a
     floating layer (≥ 4.5 / ≥ 5.0), and each on its own `-subtle` fill (≥ 4.7 / ≥ 4.7).
@@ -217,8 +231,8 @@ user no information. Do not build these, even when a request or a reference asks
     its solid color (≥ 6.0 / ≥ 7.0).
   - `input` on the page (3.4 / 3.5). Borders of fields and outline buttons use `input`.
   - `ring` on the page (4.3 / 5.0).
-  - `primary` on the page is 1.1 in light mode. It is a fill, not a text color, and its
-    edge does not show a control: the label does.
+  - `primary` on the page is 4.4 / 3.8, and 2.97 on the deep color. It is a fill, not a
+    text color. On the deep color its edge does not show a control: the label does.
   - `border` on the page is 1.3 / 1.4. Dividers use `border`. Some chart colors are also
     under 3:1. They are fills for categories, so a chart has labels or a legend.
 - Every control is reachable by keyboard and shows the focus ring (`ring` token). Do not

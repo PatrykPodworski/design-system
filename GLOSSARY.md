@@ -16,6 +16,6 @@ _Avoid_: neutral, black
 The see-through surface of a box that holds content, with a bright edge and a soft shadow.
 _Avoid_: frosted, blur, glassmorphism
 
-**Backlight**:
-The soft pink and violet light that comes from the corners of the window, behind a page.
-_Avoid_: gradient background, glow, blobs
+**Deep color**:
+The very dark rose behind the head of a page, the same in light and dark.
+_Avoid_: hero color, brand background, burgundy

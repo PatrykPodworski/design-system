@@ -26,6 +26,7 @@
           "color-success": "var(--success)",
           "color-destructive-subtle": "var(--destructive-subtle)",
           "color-destructive-foreground": "var(--destructive-foreground)",
+          "color-deep": "var(--deep)",
           "color-link": "var(--link)",
           "color-overlay": "var(--overlay)",
           "radius-sm": "calc(var(--radius) * 0.6)",
@@ -57,8 +58,9 @@
           "--card-foreground": "light-dark(oklch(0.26 0.025 285), oklch(0.93 0.007 285))",
           "--popover": "light-dark(oklch(0.992 0.001 285), oklch(0.27 0.016 285))",
           "--popover-foreground": "light-dark(\n    oklch(0.26 0.025 285),\n    oklch(0.93 0.007 285)\n  )",
-          "--primary": "oklch(0.74 0.135 352)",
-          "--primary-foreground": "oklch(0.26 0.025 285)",
+          "--primary": "oklch(0.57 0.16 0)",
+          "--primary-foreground": "oklch(1 0 none)",
+          "--deep": "oklch(0.3 0.12 0)",
           "--link": "light-dark(oklch(0.26 0.025 285), oklch(0.93 0.007 285))",
           "--secondary": "light-dark(\n    oklch(0.26 0.025 285 / 10%),\n    oklch(0.93 0.007 285 / 14%)\n  )",
           "--secondary-foreground": "light-dark(\n    oklch(0.26 0.025 285),\n    oklch(0.93 0.007 285)\n  )",
@@ -81,7 +83,7 @@
           "--border": "light-dark(\n    oklch(0.26 0.025 285 / 12%),\n    oklch(0.93 0.007 285 / 14%)\n  )",
           "--input": "light-dark(oklch(0.26 0.025 285 / 55%), oklch(0.93 0.007 285 / 45%))",
           "--ring": "light-dark(oklch(0.52 0.12 285), oklch(0.7 0.1 285))",
-          "--chart-1": "oklch(0.74 0.135 352)",
+          "--chart-1": "oklch(0.57 0.16 0)",
           "--chart-2": "light-dark(oklch(0.7 0.12 300), oklch(0.68 0.13 300))",
           "--chart-3": "light-dark(oklch(0.46 0.12 285), oklch(0.47 0.12 285))",
           "--chart-4": "light-dark(oklch(0.87 0.05 300), oklch(0.42 0.08 298))",
@@ -91,13 +93,11 @@
           "--glass-floating": "linear-gradient(\n    165deg,\n    light-dark(oklch(1 0 none / 96%), oklch(0.31 0.018 285 / 95%)),\n    light-dark(oklch(1 0 none / 90%), oklch(0.25 0.015 285 / 93%))\n  )",
           "--glass-sheen": "linear-gradient(\n    165deg,\n    light-dark(oklch(1 0 none / 28%), oklch(1 0 none / 5%)),\n    transparent\n  )",
           "--glass-shadow": "inset 0 1px 0 light-dark(oklch(1 0 none), oklch(1 0 none / 22%)),\n    inset 0 0 0 1px light-dark(oklch(1 0 none / 70%), oklch(1 0 none / 9%)),\n    0 0 0 1px light-dark(oklch(0.26 0.025 285 / 7%), transparent),\n    0 2px 4px light-dark(oklch(0.26 0.025 285 / 6%), transparent),\n    0 16px 36px -8px\n      light-dark(oklch(0.26 0.025 285 / 20%), oklch(0 0 none / 45%))",
-          "--backlight-1": "light-dark(\n    oklch(0.88 0.085 352 / 26%),\n    oklch(0.86 0.095 352 / 10%)\n  )",
-          "--backlight-2": "light-dark(\n    oklch(0.8 0.09 285 / 22%),\n    oklch(0.5 0.12 285 / 14%)\n  )",
           "--radius": "1rem",
           "--sidebar": "light-dark(oklch(0.982 0.003 285), oklch(0.225 0.014 285))",
           "--sidebar-foreground": "light-dark(\n    oklch(0.26 0.025 285),\n    oklch(0.93 0.007 285)\n  )",
-          "--sidebar-primary": "oklch(0.74 0.135 352)",
-          "--sidebar-primary-foreground": "oklch(0.26 0.025 285)",
+          "--sidebar-primary": "oklch(0.57 0.16 0)",
+          "--sidebar-primary-foreground": "oklch(1 0 none)",
           "--sidebar-accent": "light-dark(\n    oklch(0.26 0.025 285 / 8%),\n    oklch(0.93 0.007 285 / 12%)\n  )",
           "--sidebar-accent-foreground": "light-dark(\n    oklch(0.26 0.025 285),\n    oklch(0.93 0.007 285)\n  )",
           "--sidebar-border": "light-dark(\n    oklch(0.26 0.025 285 / 12%),\n    oklch(0.93 0.007 285 / 14%)\n  )",
@@ -151,13 +151,54 @@
           "box-shadow": "var(--tw-inset-shadow, 0 0 #0000), var(--tw-inset-ring-shadow, 0 0 #0000), var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)",
           "backdrop-filter": "blur(18px) saturate(180%)"
         },
-        "@utility backlight-pink": {
-          "--backlight-fade": "color-mix(in oklab, var(--backlight-1) 62%, transparent), color-mix(in oklab, var(--backlight-1) 48%, transparent) 25%, color-mix(in oklab, var(--backlight-1) 24%, transparent) 50%, color-mix(in oklab, var(--backlight-1) 7%, transparent) 75%, transparent",
-          "background-image": "radial-gradient( min(52rem, 110vw) 22rem at calc(100% - 4rem) -4rem, var(--backlight-fade) ), radial-gradient( min(22rem, 60vw) 38rem at calc(100% + 3rem) 6rem, var(--backlight-fade) )"
-        },
-        "@utility backlight-violet": {
-          "--backlight-fade": "color-mix(in oklab, var(--backlight-2) 62%, transparent), color-mix(in oklab, var(--backlight-2) 48%, transparent) 25%, color-mix(in oklab, var(--backlight-2) 24%, transparent) 50%, color-mix(in oklab, var(--backlight-2) 7%, transparent) 75%, transparent",
-          "background-image": "radial-gradient( min(56rem, 120vw) 20rem at 3rem calc(100% + 3rem), var(--backlight-fade) ), radial-gradient( min(20rem, 55vw) 40rem at -3rem calc(100% - 7rem), var(--backlight-fade) )"
+        "@utility deep": {
+          "@media screen": {
+            "color-scheme": "dark",
+            "--background": "var(--deep)",
+            "--foreground": "oklch(1 0 none)",
+            "--card": "color-mix(in oklab, var(--deep), white 14%)",
+            "--card-foreground": "oklch(1 0 none)",
+            "--link": "oklch(1 0 none)",
+            "--secondary": "oklch(1 0 none / 16%)",
+            "--secondary-foreground": "oklch(1 0 none)",
+            "--muted": "oklch(1 0 none / 12%)",
+            "--muted-foreground": "oklch(1 0 none / 78%)",
+            "--accent": "oklch(1 0 none / 14%)",
+            "--accent-foreground": "oklch(1 0 none)",
+            "--destructive": "oklch(0.83 0.1 25)",
+            "--destructive-foreground": "oklch(0.26 0.025 285)",
+            "--success": "oklch(0.8 0.16 152)",
+            "--success-foreground": "oklch(0.26 0.025 285)",
+            "--warning": "oklch(0.87 0.15 92)",
+            "--warning-foreground": "oklch(0.26 0.025 285)",
+            "--info": "oklch(0.8 0.1 240)",
+            "--info-foreground": "oklch(0.26 0.025 285)",
+            "--border": "oklch(1 0 none / 18%)",
+            "--input": "oklch(1 0 none / 50%)",
+            "--ring": "oklch(0.86 0.06 0)",
+            "--glass": "linear-gradient( 165deg, oklch(1 0 none / 18%), oklch(1 0 none / 11%) )",
+            "--glass-shadow": "inset 0 1px 0 oklch(1 0 none / 22%), inset 0 0 0 1px oklch(1 0 none / 9%), 0 16px 36px -8px oklch(0 0 none / 45%)",
+            "background-color": "var(--deep)",
+            "color": "var(--foreground)",
+            "& [data-slot=\"badge\"]:is( [data-variant=\"success\"], [data-variant=\"warning\"], [data-variant=\"info\"] )": {
+              "--foreground": "oklch(0.26 0.025 285)",
+              "--success-subtle": "oklch(0.92 0.08 152)",
+              "--warning-subtle": "oklch(0.94 0.09 95)",
+              "--info-subtle": "oklch(0.92 0.05 235)"
+            },
+            "& [data-slot=\"badge\"][data-variant=\"destructive\"]": {
+              "--destructive": "oklch(0.52 0.205 25)",
+              "--destructive-foreground": "oklch(1 0 none)",
+              "--destructive-subtle": "oklch(0.52 0.205 25)"
+            }
+          },
+          "@media (prefers-reduced-transparency: reduce)": {
+            "--glass": "linear-gradient(var(--card) 0 0)"
+          },
+          "@media (prefers-contrast: more)": {
+            "--glass": "linear-gradient(var(--card) 0 0)",
+            "--border": "var(--input)"
+          }
         },
         "@layer base": {
           "button:not(:disabled), [role=\"button\"]:not(:disabled)": {
@@ -339,20 +380,6 @@
           "path": "packages/ui/src/components/ui/avatar.tsx",
           "type": "registry:ui",
           "target": "@ui/avatar.tsx"
-        }
-      ]
-    },
-    {
-      "name": "backlight",
-      "type": "registry:ui",
-      "dependencies": [
-        "cn"
-      ],
-      "files": [
-        {
-          "path": "packages/ui/src/components/ui/backlight.tsx",
-          "type": "registry:ui",
-          "target": "@ui/backlight.tsx"
         }
       ]
     },
@@ -919,6 +946,34 @@
           "path": "packages/ui/src/components/ui/navigation-menu.tsx",
           "type": "registry:ui",
           "target": "@ui/navigation-menu.tsx"
+        }
+      ]
+    },
+    {
+      "name": "page-bar",
+      "type": "registry:ui",
+      "dependencies": [
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/page-bar.tsx",
+          "type": "registry:ui",
+          "target": "@ui/page-bar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "page-header",
+      "type": "registry:ui",
+      "dependencies": [
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/page-header.tsx",
+          "type": "registry:ui",
+          "target": "@ui/page-header.tsx"
         }
       ]
     },
