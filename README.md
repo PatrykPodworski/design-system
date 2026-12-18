@@ -264,6 +264,13 @@ Run one app:
 
 Press `d` in any app to toggle dark mode.
 
+Each app also has review pages at `#/review` (for example
+http://localhost:5173/#/review). They show one component at a time with all its variants,
+on the page color or on the deep color, and three sample pages built from the components:
+a landing page, a blog post and a report that prints on A4. A new component gets a demo
+in `packages/showcase/src/review/demos/` and an entry in `review-entries.ts`; the showcase
+and the review pages both read that list.
+
 ### Add or update a component
 
 Run the CLI from `packages/ui`, then regenerate the registry:
