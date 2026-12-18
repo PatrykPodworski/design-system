@@ -21,7 +21,6 @@ import {
   AlertDialogTrigger,
 } from "@workspace/ui/components/alert-dialog"
 import { Avatar, AvatarFallback } from "@workspace/ui/components/avatar"
-import { Backlight } from "@workspace/ui/components/backlight"
 import { Badge } from "@workspace/ui/components/badge"
 import { Button } from "@workspace/ui/components/button"
 import { Calendar } from "@workspace/ui/components/calendar"
@@ -53,6 +52,8 @@ import {
 import { Input } from "@workspace/ui/components/input"
 import { Kbd } from "@workspace/ui/components/kbd"
 import { Label } from "@workspace/ui/components/label"
+import { PageBar } from "@workspace/ui/components/page-bar"
+import { PageHeader } from "@workspace/ui/components/page-header"
 import {
   Popover,
   PopoverContent,
@@ -150,14 +151,15 @@ export function Showcase({ framework }: { framework: string }) {
   return (
     <TooltipProvider>
       <Toaster>
-        <div className="relative isolate min-h-svh">
-          <Backlight />
-          <main className="mx-auto flex max-w-5xl flex-col gap-16 p-6 md:p-10">
-            <div className="sticky top-3 z-10 flex items-center justify-between rounded-4xl glass-floating py-2 ps-5 pe-2 print:static">
-              <span className="font-semibold">Design system</span>
-              <Button size="sm">Install</Button>
-            </div>
-            <header className="flex flex-col gap-4 pt-6">
+        <PageBar>
+          <div className="mx-auto flex max-w-5xl items-center justify-between">
+            <span className="font-semibold">Design system</span>
+            <Button size="sm">Install</Button>
+          </div>
+        </PageBar>
+        <PageHeader>
+          <div className="mx-auto flex max-w-5xl flex-wrap items-center gap-x-16 gap-y-8">
+            <div className="flex flex-1 basis-96 flex-col items-start gap-4">
               <h1 className="text-4xl font-semibold text-balance md:text-5xl">
                 One look for every page
               </h1>
@@ -165,8 +167,31 @@ export function Showcase({ framework }: { framework: string }) {
                 Reference app: {framework}. Press <Kbd>d</Kbd> to toggle dark
                 mode.
               </p>
-            </header>
-
+              <div className="flex flex-wrap gap-3">
+                <Button variant="outline">Read the rules</Button>
+                <Button variant="secondary">See the components</Button>
+              </div>
+            </div>
+            <Card className="flex-1 basis-80">
+              <CardHeader>
+                <CardTitle>Invoices</CardTitle>
+                <CardDescription>
+                  Three states on the deep color
+                </CardDescription>
+              </CardHeader>
+              <CardContent className="flex flex-col gap-3">
+                {invoices.map(({ id, status, tone }) => (
+                  <div key={id} className="flex justify-between gap-4">
+                    <span>{id}</span>
+                    <Badge variant={tone}>{status}</Badge>
+                  </div>
+                ))}
+              </CardContent>
+            </Card>
+          </div>
+        </PageHeader>
+        <main className="px-6 py-12 md:py-16">
+          <div className="mx-auto flex max-w-5xl flex-col gap-16">
             <Section title="Typography">
               <div className="flex flex-col gap-2">
                 <p className="text-3xl font-semibold">Nunito for headings</p>
@@ -436,8 +461,8 @@ export function Showcase({ framework }: { framework: string }) {
                 </TableBody>
               </Table>
             </Section>
-          </main>
-        </div>
+          </div>
+        </main>
       </Toaster>
     </TooltipProvider>
   )

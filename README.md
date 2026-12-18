@@ -142,12 +142,26 @@ setting, even before any script runs. To choose a theme, set `data-theme="light"
 the attribute before first paint, also when the app follows the system setting. With
 `next-themes`, pass `attribute="data-theme"`.
 
+### Upgrade from the light behind the page
+
+Commits between v0.5.0 and v0.6.0 had a `backlight` item and a lighter rose with dark
+text. To upgrade a project that pins one of them:
+
+1. Add the theme and every component the project uses with the new tag and `--overwrite`.
+   The main color now has white text, and its hover fill is darker, not lighter.
+2. Delete `backlight.tsx` and its use. From the main CSS file delete `--backlight-1`,
+   `--backlight-2`, `@utility backlight-pink` and `@utility backlight-violet`. The CLI
+   cannot remove them.
+3. Put the title of each page in a `page-header`, and replace a floating top bar with
+   `page-bar`.
+
 ### Upgrade from Onest and yellow
 
 Older releases had a yellow main color, solid surfaces, and the Onest and Cutive fonts.
-The theme now has a rose main color, a quiet violet ink, glass surfaces and Nunito.
-[ADR 0002](docs/adr/0002-soft-pink-glass-and-nunito.md) and
-[ADR 0003](docs/adr/0003-rose-and-a-quieter-ink.md) say why. To upgrade a project:
+The theme now has a dark rose main color, a quiet violet ink, glass surfaces, a deep color
+for page headers, and Nunito. [ADR 0002](docs/adr/0002-soft-pink-glass-and-nunito.md),
+[ADR 0003](docs/adr/0003-rose-and-a-quieter-ink.md) and
+[ADR 0004](docs/adr/0004-deep-page-header.md) say why. To upgrade a project:
 
 1. Add the theme and every component the project uses with the new tag and `--overwrite`.
    Do both in one step: the new components use utilities that only the new theme has
@@ -161,7 +175,7 @@ The theme now has a rose main color, a quiet violet ink, glass surfaces and Nuni
    its own edge.
 5. `muted`, `secondary`, `accent` and `border` are transparent now. Where a fill must hide
    what is under it, such as a sticky table header, use `card` or `glass-floating`.
-6. Put `backlight` behind landing pages and articles, as [DESIGN.md](DESIGN.md) says.
+6. Put the title of each page in a `page-header`, as [DESIGN.md](DESIGN.md) says.
 
 ### Upgrade from the `.dark` class
 

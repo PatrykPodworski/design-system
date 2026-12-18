@@ -122,7 +122,7 @@ function readRule(css, start) {
   }
 }
 
-// The at-rules of the look: print and accessibility settings, glass, the moving light.
+// The at-rules of the look: print and accessibility settings, glass, the deep color.
 function readAtRules(source) {
   const css = source.replace(/\/\*[\s\S]*?\*\//g, "")
   const headers = css.matchAll(/^(@(?:media|utility|keyframes) [^{]+?)\s*\{/gm)
@@ -134,6 +134,7 @@ function readAtRules(source) {
 // Color mappings that `shadcn init` does not create.
 const OWN_COLORS = new Set([
   "--color-link",
+  "--color-deep",
   "--color-overlay",
   "--color-destructive-foreground",
   "--color-destructive-subtle",
