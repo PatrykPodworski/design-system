@@ -50,11 +50,8 @@ export function ReviewEntryView({
       </div>
       <div
         key={entry.id}
-        className={
-          surface === "deep"
-            ? "flex flex-col gap-10 rounded-2xl deep p-6"
-            : "flex flex-col gap-10"
-        }
+        data-surface={surface}
+        className="-m-6 flex flex-col gap-10 rounded-2xl p-6 data-[surface=deep]:deep"
       >
         <Demo />
       </div>
