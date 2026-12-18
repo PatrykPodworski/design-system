@@ -73,8 +73,9 @@ apps update to the new release tag. An update overwrites local edits.
 
 - Two fonts, both installed by the theme:
   - Nunito (`font-sans`) is for everything: body text, labels, controls and headings.
-  - IBM Plex Mono (`font-mono`) is for code, file paths, commands, diffs, IDs and
-    keyboard keys. Do not use it for labels, headings or numbers; numbers in tables and
+  - Lilex (`font-mono`) is for code, file paths, commands, diffs, IDs and keyboard keys.
+    It joins code symbols such as `=>` and `!==` into one sign. Letter spacing turns that
+    off, so the theme sets none on code. Do not use Lilex for labels, headings or numbers; numbers in tables and
     charts use `tabular-nums` on the sans.
 - Two weights: 400 for body text and controls, 600 for headings, labels and names. Size
   and space make the rest of the hierarchy.

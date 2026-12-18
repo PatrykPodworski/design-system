@@ -197,7 +197,7 @@ export function Showcase({ framework }: { framework: string }) {
                 <p className="text-3xl font-semibold">Nunito for headings</p>
                 <p>Nunito for body text, labels and controls.</p>
                 <p className="font-mono text-sm">
-                  IBM Plex Mono for code: pnpm registry:check
+                  {"Lilex for code: (a) => a !== b && a >= 10"}
                 </p>
               </div>
             </Section>

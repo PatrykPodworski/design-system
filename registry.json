@@ -10,7 +10,7 @@
       "description": "Color, radius, glass and font tokens of the design system.",
       "registryDependencies": [
         "PatrykPodworski/design-system/font-nunito",
-        "PatrykPodworski/design-system/font-ibm-plex-mono"
+        "PatrykPodworski/design-system/font-lilex"
       ],
       "cssVars": {
         "theme": {
@@ -133,6 +133,10 @@
             "color-scheme": "light"
           }
         },
+        "@utility font-mono": {
+          "--tw-tracking": "0",
+          "letter-spacing": "0"
+        },
         "@utility glass": {
           "background-image": "var(--glass)",
           "break-inside": "avoid",
@@ -205,6 +209,10 @@
         "@layer base": {
           "button:not(:disabled), [role=\"button\"]:not(:disabled)": {
             "cursor": "pointer"
+          },
+          "code, pre, samp": {
+            "--tw-tracking": "0",
+            "letter-spacing": "0"
           }
         }
       }
@@ -227,25 +235,20 @@
       }
     },
     {
-      "name": "font-ibm-plex-mono",
+      "name": "font-lilex",
       "type": "registry:font",
-      "title": "IBM Plex Mono",
-      "description": "IBM Plex Mono as the monospace font for code, paths and keys.",
+      "title": "Lilex",
+      "description": "Lilex as the monospace font for code and paths, with coding ligatures.",
       "font": {
-        "family": "'IBM Plex Mono', monospace",
+        "family": "'Lilex Variable', monospace",
         "provider": "google",
-        "import": "IBM_Plex_Mono",
+        "import": "Lilex",
         "variable": "--font-mono",
-        "weight": [
-          "400",
-          "500",
-          "600"
-        ],
         "subsets": [
           "latin",
           "latin-ext"
         ],
-        "dependency": "@fontsource/ibm-plex-mono",
+        "dependency": "@fontsource-variable/lilex",
         "selector": ""
       }
     },
