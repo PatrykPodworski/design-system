@@ -49,6 +49,7 @@
   --color-primary: var(--primary);
   --color-deep: var(--deep);
   --color-link: var(--link);
+  --color-mark: var(--mark);
   --color-overlay: var(--overlay);
   --color-popover-foreground: var(--popover-foreground);
   --color-popover: var(--popover);
@@ -66,6 +67,13 @@
   --font-sans: "Nunito Variable", sans-serif;
   --font-mono: "Lilex Variable", monospace;
   --shadow-edge: inset 0 1px 0 oklch(1 0 none / 55%);
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --transition-duration-fast: 140ms;
+  --transition-duration-base: 200ms;
+  --transition-duration-slow: 300ms;
+  --container-reading: 42rem;
+  --container-page: 64rem;
   --text-sm--letter-spacing: -0.006em;
   --text-base--letter-spacing: -0.011em;
   --text-lg--letter-spacing: -0.013em;
@@ -75,6 +83,9 @@
   --text-4xl--letter-spacing: -0.02em;
   --text-5xl--letter-spacing: -0.022em;
   --text-6xl--letter-spacing: -0.022em;
+  --text-display: clamp(2.25rem, 1.65rem + 2.6vw, 3rem);
+  --text-display--line-height: 1.1;
+  --text-display--letter-spacing: -0.02em;
 }
 
 :root {
@@ -92,6 +103,7 @@
   --primary-foreground: oklch(1 0 none);
   --deep: oklch(0.3 0.12 0);
   --link: light-dark(oklch(0.26 0.025 285), oklch(0.93 0.007 285));
+  --mark: light-dark(oklch(0.57 0.16 0 / 16%), oklch(0.57 0.16 0 / 34%));
   --secondary: light-dark(
     oklch(0.26 0.025 285 / 10%),
     oklch(0.93 0.007 285 / 14%)

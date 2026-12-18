@@ -28,6 +28,7 @@
           "color-destructive-foreground": "var(--destructive-foreground)",
           "color-deep": "var(--deep)",
           "color-link": "var(--link)",
+          "color-mark": "var(--mark)",
           "color-overlay": "var(--overlay)",
           "radius-sm": "calc(var(--radius) * 0.6)",
           "radius-md": "calc(var(--radius) * 0.8)",
@@ -37,6 +38,13 @@
           "radius-3xl": "calc(var(--radius) * 2.2)",
           "radius-4xl": "calc(var(--radius) * 2.6)",
           "shadow-edge": "inset 0 1px 0 oklch(1 0 none / 55%)",
+          "ease-out": "cubic-bezier(0.23, 1, 0.32, 1)",
+          "ease-in-out": "cubic-bezier(0.77, 0, 0.175, 1)",
+          "transition-duration-fast": "140ms",
+          "transition-duration-base": "200ms",
+          "transition-duration-slow": "300ms",
+          "container-reading": "42rem",
+          "container-page": "64rem",
           "text-sm--letter-spacing": "-0.006em",
           "text-base--letter-spacing": "-0.011em",
           "text-lg--letter-spacing": "-0.013em",
@@ -45,7 +53,10 @@
           "text-3xl--letter-spacing": "-0.018em",
           "text-4xl--letter-spacing": "-0.02em",
           "text-5xl--letter-spacing": "-0.022em",
-          "text-6xl--letter-spacing": "-0.022em"
+          "text-6xl--letter-spacing": "-0.022em",
+          "text-display": "clamp(2.25rem, 1.65rem + 2.6vw, 3rem)",
+          "text-display--line-height": "1.1",
+          "text-display--letter-spacing": "-0.02em"
         }
       },
       "css": {
@@ -62,6 +73,7 @@
           "--primary-foreground": "oklch(1 0 none)",
           "--deep": "oklch(0.3 0.12 0)",
           "--link": "light-dark(oklch(0.26 0.025 285), oklch(0.93 0.007 285))",
+          "--mark": "light-dark(oklch(0.57 0.16 0 / 16%), oklch(0.57 0.16 0 / 34%))",
           "--secondary": "light-dark(\n    oklch(0.26 0.025 285 / 10%),\n    oklch(0.93 0.007 285 / 14%)\n  )",
           "--secondary-foreground": "light-dark(\n    oklch(0.26 0.025 285),\n    oklch(0.93 0.007 285)\n  )",
           "--muted": "light-dark(oklch(0.26 0.025 285 / 8%), oklch(0.93 0.007 285 / 12%))",
@@ -304,6 +316,20 @@
           "path": "packages/ui/src/components/ui/accordion.tsx",
           "type": "registry:ui",
           "target": "@ui/accordion.tsx"
+        }
+      ]
+    },
+    {
+      "name": "action-bar",
+      "type": "registry:ui",
+      "dependencies": [
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/action-bar.tsx",
+          "type": "registry:ui",
+          "target": "@ui/action-bar.tsx"
         }
       ]
     },
@@ -644,6 +670,60 @@
       ]
     },
     {
+      "name": "data-list",
+      "type": "registry:ui",
+      "dependencies": [
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/data-list.tsx",
+          "type": "registry:ui",
+          "target": "@ui/data-list.tsx"
+        }
+      ]
+    },
+    {
+      "name": "data-table",
+      "type": "registry:ui",
+      "dependencies": [
+        "cn",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "PatrykPodworski/design-system/button",
+        "PatrykPodworski/design-system/checkbox",
+        "PatrykPodworski/design-system/table"
+      ],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/data-table.tsx",
+          "type": "registry:ui",
+          "target": "@ui/data-table.tsx"
+        }
+      ]
+    },
+    {
+      "name": "date-picker",
+      "type": "registry:ui",
+      "dependencies": [
+        "cn",
+        "lucide-react",
+        "react-day-picker"
+      ],
+      "registryDependencies": [
+        "PatrykPodworski/design-system/calendar",
+        "PatrykPodworski/design-system/popover"
+      ],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/date-picker.tsx",
+          "type": "registry:ui",
+          "target": "@ui/date-picker.tsx"
+        }
+      ]
+    },
+    {
       "name": "dialog",
       "type": "registry:ui",
       "dependencies": [
@@ -738,6 +818,24 @@
           "path": "packages/ui/src/components/ui/field.tsx",
           "type": "registry:ui",
           "target": "@ui/field.tsx"
+        }
+      ]
+    },
+    {
+      "name": "file-upload",
+      "type": "registry:ui",
+      "dependencies": [
+        "cn",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "PatrykPodworski/design-system/button"
+      ],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/file-upload.tsx",
+          "type": "registry:ui",
+          "target": "@ui/file-upload.tsx"
         }
       ]
     },
@@ -955,6 +1053,22 @@
       ]
     },
     {
+      "name": "number-field",
+      "type": "registry:ui",
+      "dependencies": [
+        "@base-ui/react",
+        "cn",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/number-field.tsx",
+          "type": "registry:ui",
+          "target": "@ui/number-field.tsx"
+        }
+      ]
+    },
+    {
       "name": "page-bar",
       "type": "registry:ui",
       "dependencies": [
@@ -1012,6 +1126,21 @@
           "path": "packages/ui/src/components/ui/popover.tsx",
           "type": "registry:ui",
           "target": "@ui/popover.tsx"
+        }
+      ]
+    },
+    {
+      "name": "progress-circle",
+      "type": "registry:ui",
+      "dependencies": [
+        "class-variance-authority",
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/progress-circle.tsx",
+          "type": "registry:ui",
+          "target": "@ui/progress-circle.tsx"
         }
       ]
     },
@@ -1215,6 +1344,37 @@
       ]
     },
     {
+      "name": "stat",
+      "type": "registry:ui",
+      "dependencies": [
+        "class-variance-authority",
+        "cn",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/stat.tsx",
+          "type": "registry:ui",
+          "target": "@ui/stat.tsx"
+        }
+      ]
+    },
+    {
+      "name": "stepper",
+      "type": "registry:ui",
+      "dependencies": [
+        "cn",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/stepper.tsx",
+          "type": "registry:ui",
+          "target": "@ui/stepper.tsx"
+        }
+      ]
+    },
+    {
       "name": "switch",
       "type": "registry:ui",
       "dependencies": [
@@ -1260,6 +1420,39 @@
       ]
     },
     {
+      "name": "tag",
+      "type": "registry:ui",
+      "dependencies": [
+        "class-variance-authority",
+        "cn",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/tag.tsx",
+          "type": "registry:ui",
+          "target": "@ui/tag.tsx"
+        }
+      ]
+    },
+    {
+      "name": "tags-input",
+      "type": "registry:ui",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "PatrykPodworski/design-system/tag"
+      ],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/tags-input.tsx",
+          "type": "registry:ui",
+          "target": "@ui/tags-input.tsx"
+        }
+      ]
+    },
+    {
       "name": "textarea",
       "type": "registry:ui",
       "dependencies": [
@@ -1270,6 +1463,20 @@
           "path": "packages/ui/src/components/ui/textarea.tsx",
           "type": "registry:ui",
           "target": "@ui/textarea.tsx"
+        }
+      ]
+    },
+    {
+      "name": "timeline",
+      "type": "registry:ui",
+      "dependencies": [
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/timeline.tsx",
+          "type": "registry:ui",
+          "target": "@ui/timeline.tsx"
         }
       ]
     },
@@ -1328,6 +1535,24 @@
       ]
     },
     {
+      "name": "toolbar",
+      "type": "registry:ui",
+      "dependencies": [
+        "@base-ui/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "PatrykPodworski/design-system/button"
+      ],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/toolbar.tsx",
+          "type": "registry:ui",
+          "target": "@ui/toolbar.tsx"
+        }
+      ]
+    },
+    {
       "name": "tooltip",
       "type": "registry:ui",
       "dependencies": [
@@ -1357,6 +1582,37 @@
           "path": "packages/ui/src/components/ui/trace.tsx",
           "type": "registry:ui",
           "target": "@ui/trace.tsx"
+        }
+      ]
+    },
+    {
+      "name": "tree",
+      "type": "registry:ui",
+      "dependencies": [
+        "cn",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/tree.tsx",
+          "type": "registry:ui",
+          "target": "@ui/tree.tsx"
+        }
+      ]
+    },
+    {
+      "name": "typography",
+      "type": "registry:ui",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority",
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/typography.tsx",
+          "type": "registry:ui",
+          "target": "@ui/typography.tsx"
         }
       ]
     },
