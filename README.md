@@ -145,8 +145,9 @@ the attribute before first paint, also when the app follows the system setting. 
 ### Upgrade from Onest and yellow
 
 Older releases had a yellow main color, solid surfaces, and the Onest and Cutive fonts.
-The theme now has a soft pink main color, a violet ink, glass surfaces and Nunito.
-[ADR 0002](docs/adr/0002-soft-pink-glass-and-nunito.md) says why. To upgrade a project:
+The theme now has a rose main color, a quiet violet ink, glass surfaces and Nunito.
+[ADR 0002](docs/adr/0002-soft-pink-glass-and-nunito.md) and
+[ADR 0003](docs/adr/0003-rose-and-a-quieter-ink.md) say why. To upgrade a project:
 
 1. Add the theme and every component the project uses with the new tag and `--overwrite`.
    Do both in one step: the new components use utilities that only the new theme has

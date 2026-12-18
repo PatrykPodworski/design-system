@@ -36,10 +36,10 @@ apps update to the new release tag. An update overwrites local edits.
   `secondary`, `muted`, `accent`, `destructive`, `success`, `warning`, `info`, `link`,
   `border`, `input`, `ring`, `overlay`, `chart-1`…`5`, `sidebar-*`. Pair each surface with
   its `-foreground` token.
-- `primary` (soft pink) marks the one main action of a view and the current selection. Do
+- `primary` (rose) marks the one main action of a view and the current selection. Do
   not use it for large backgrounds or for text.
-- Text, lines and grays are tones of one violet ink. There is no neutral gray, and no
-  second accent color.
+- Text, lines and grays are tones of one ink: a gray with a little violet. There is no
+  pure neutral gray, and no second accent color.
 - `secondary`, `muted`, `accent` and `border` are transparent tints of the ink, so they
   show on the page and on glass. Do not stack two of them.
 - The state colors are `destructive`, `success`, `warning` and `info`. Each has three
