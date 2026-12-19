@@ -34,15 +34,22 @@ apps update to the new release tag. An update overwrites local edits.
 
 - Use semantic tokens only: `background`/`foreground`, `card`, `popover`, `primary`,
   `secondary`, `muted`, `accent`, `destructive`, `success`, `warning`, `info`, `link`,
-  `mark`, `border`, `input`, `ring`, `overlay`, `deep`, `chart-1`…`5`, `sidebar-*`. Pair each
-  surface with its `-foreground` token.
+  `mark`, `border`, `input`, `ring`, `overlay`, `deep`, `pink`, `mint`, `yellow`,
+  `chart-1`…`5`, `sidebar-*`. Pair each surface with its `-foreground` token.
 - `primary` (a dark rose with white text) marks the one main action of a view and the
   current selection. Do not use it for large backgrounds or for text. A state that means
   "nothing chosen yet" is not a selection, so it stays neutral.
-- `deep` (a very dark rose) is the only large area of color. It belongs to the head of a
+- `deep` (navy) is the only large area of color. It belongs to the head of a
   page, see "Glass and the deep color".
-- Text, lines and grays are tones of one ink: a gray with a little violet. There is no
-  pure neutral gray, and no second accent color.
+- Text is the ink: navy in light, near white in dark. Lines and grays are neutral, with a
+  trace of the same navy.
+- `pink`, `mint` and `yellow` are the tones. They tell kinds apart and give a page some
+  color: the topic of a post, a tile with one number or one feature, a quote. Text on them
+  is their `-foreground`. A tone is the same in light and dark.
+  - A tone never means a state. A result, an error or a warning uses a state color, also
+    when mint or yellow looks close.
+  - A tone is never a button, a link or the current selection.
+  - Work screens with dense data use grays and state colors only.
 - `secondary`, `muted`, `accent` and `border` are transparent tints of the ink, so they
   show on the page and on glass. Do not stack two of them.
 - The state colors are `destructive`, `success`, `warning` and `info`. Each has three
@@ -155,7 +162,7 @@ apps update to the new release tag. An update overwrites local edits.
 ## Paper and PDF
 
 - Paper is solid white, also when the app is dark, and has no deep color. Boxes get a
-  pale violet tint and a thin line, because white glass does not show on white and the page
+  pale gray tint and a thin line, because white glass does not show on white and the page
   margin cuts soft shadows off. The theme does this in
   `@media print`.
 - A box stays on one page. The glass utilities set `break-inside: avoid`.
@@ -168,8 +175,9 @@ apps update to the new release tag. An update overwrites local edits.
 
 - One series: every bar has the same tone (`chart-2` at 38%), and the one bar that the text
   is about is `chart-1`. Write the value on each bar and leave out the axis with numbers.
-- A split into parts: `chart-1`, `chart-2` and `chart-3`, with a legend and a small gap
-  between the parts. Use at most five parts.
+- A split into parts: `chart-3` (mint), `chart-2` (navy) and `chart-4` (yellow), then
+  `chart-5` (gray), with a legend and a small gap between the parts. `chart-1` (rose) marks
+  only the part that the text is about.
 - Never give each bar of one series its own color.
 - A table stands on its own glass, or in a `card`. The first column names the row in weight
   600, numbers align right, and a result is a `badge`, not colored text.
@@ -189,50 +197,55 @@ apps update to the new release tag. An update overwrites local edits.
 
 Pick the component by job:
 
-| Job                                       | Item                                                    |
-| ----------------------------------------- | ------------------------------------------------------- |
-| Main action, secondary action             | `button` (`default`, `secondary`, `outline`, `ghost`)   |
-| Delete or irreversible action             | `button` with `variant="destructive"`                   |
-| Icon-only action                          | `button` with `size="icon"` and an `aria-label`         |
-| Group of actions                          | `button-group`, or a flex row with `gap-2`              |
-| Text field, multi-line text               | `input`, `textarea`, inside `field`                     |
-| Number that a person types or steps       | `number-field`                                          |
-| Date, range of dates                      | `date-picker` (`DatePicker`, `DateRangePicker`)         |
-| Free-text labels in a field               | `tags-input`                                            |
-| Files to send                             | `file-upload`                                           |
-| Choice: one of few, one of many, many     | `radio-group`, `select` or `native-select`, `checkbox`  |
-| On/off setting                            | `switch`                                                |
-| Number in a range                         | `slider`                                                |
-| Code or passcode                          | `input-otp`, or `input type="password"`                 |
-| Modal task                                | `dialog`                                                |
-| Confirm a destructive or leaving action   | `alert-dialog`                                          |
-| Side panel, mobile navigation             | `sheet` or `drawer`                                     |
-| App navigation                            | `sidebar`, `breadcrumb`, `tabs`                         |
-| Grouped content                           | `card`; `item` for rows in a list                       |
-| Label that a person gave, such as a topic | `tag`; a status is a `badge`                            |
-| Labels with their values                  | `data-list`                                             |
-| One number with its label and change      | `stat`, several in a `StatGroup`                        |
-| Rows to sort, select or page through      | `data-table`                                            |
-| Levels that open and close, files         | `tree`                                                  |
-| Events in the order they happened         | `timeline`                                              |
-| Steps of a process                        | `stepper`; leave `state` out when nobody is on a step   |
-| Headings, text, links, lists, long text   | `typography` (`Heading`, `Text`, `Link`, `Prose`)       |
-| Numbers over time, a split                | `chart` in a `card`                                     |
-| Head of a page                            | `page-header`                                           |
-| Bar at the top of a page                  | `page-bar`, with a `page-header`                        |
-| Status label, count                       | `badge` (`success`, `warning`, `info`, `destructive`)   |
-| Message inside the page                   | `alert` (the same four states)                          |
-| Short confirmation after an action        | `toast`                                                 |
-| Progress of a task                        | `progress`; `progress-circle` in a row or a card        |
-| Controls for one area, such as an editor  | `toolbar`                                               |
-| Actions for the selected items            | `action-bar`                                            |
-| Loading                                   | `skeleton` for content, `spinner` for an action         |
-| Nothing to show yet                       | `empty`                                                 |
-| Disclosure                                | `accordion`, `collapsible`                              |
-| Hint on hover or focus                    | `tooltip` (never the only place for needed information) |
+| Job                                      | Item                                                              |
+| ---------------------------------------- | ----------------------------------------------------------------- |
+| Main action, secondary action            | `button` (`default`, `secondary`, `outline`, `ghost`)             |
+| Delete or irreversible action            | `button` with `variant="destructive"`                             |
+| Icon-only action                         | `button` with `size="icon"` and an `aria-label`                   |
+| Group of actions                         | `button-group`, or a flex row with `gap-2`                        |
+| Text field, multi-line text              | `input`, `textarea`, inside `field`                               |
+| Number that a person types or steps      | `number-field`                                                    |
+| Date, range of dates                     | `date-picker` (`DatePicker`, `DateRangePicker`)                   |
+| Free-text labels in a field              | `tags-input`                                                      |
+| Files to send                            | `file-upload`                                                     |
+| Choice: one of few, one of many, many    | `radio-group`, `select` or `native-select`, `checkbox`            |
+| Choice: one of two to five short labels  | `toggle-group` with `variant="segmented"`                         |
+| On/off setting                           | `switch`                                                          |
+| Number in a range                        | `slider`                                                          |
+| Code or passcode                         | `input-otp`, or `input type="password"`                           |
+| Modal task                               | `dialog`                                                          |
+| Confirm a destructive or leaving action  | `alert-dialog`                                                    |
+| Side panel, mobile navigation            | `sheet` or `drawer`                                               |
+| App navigation                           | `sidebar`, `breadcrumb`, `tabs`                                   |
+| Grouped content                          | `card`; `item` for rows in a list                                 |
+| Label that a person adds and can remove  | `tag`, in a tone or gray; a label that the page sets is a `badge` |
+| Labels with their values                 | `data-list`                                                       |
+| One number with its label and change     | `stat`, several in a `StatGroup`                                  |
+| Rows to sort, select or page through     | `data-table`                                                      |
+| Levels that open and close, files        | `tree`                                                            |
+| Events in the order they happened        | `timeline`                                                        |
+| Steps of a process                       | `stepper`; leave `state` out when nobody is on a step             |
+| Headings, text, links, lists, long text  | `typography` (`Heading`, `Text`, `Link`, `Prose`)                 |
+| Numbers over time, a split               | `chart` in a `card`                                               |
+| Head of a page                           | `page-header`                                                     |
+| Bar at the top of a page                 | `page-bar`, with a `page-header`                                  |
+| Status label, count                      | `badge` (`success`, `warning`, `info`, `destructive`)             |
+| Topic or kind of a thing                 | `badge` (`pink`, `mint`, `yellow`, `secondary`)                   |
+| Message inside the page                  | `alert` (the same four states)                                    |
+| Short confirmation after an action       | `toast`                                                           |
+| Progress of a task                       | `progress`; `progress-circle` in a row or a card                  |
+| Controls for one area, such as an editor | `toolbar`                                                         |
+| Actions for the selected items           | `action-bar`                                                      |
+| Loading                                  | `skeleton` for content, `spinner` for an action                   |
+| Nothing to show yet                      | `empty`                                                           |
+| Disclosure                               | `accordion`, `collapsible`                                        |
+| Hint on hover or focus                   | `tooltip` (never the only place for needed information)           |
 
 - One primary (`default` variant) button per view or dialog. Other actions use
   `secondary`, `outline` or `ghost`.
+- A segmented `toggle-group` sets a value, so one item is always selected. Use `size="sm"` in
+  a table row. Use `tabs` to switch between panels, `radio-group` when a choice needs a
+  longer label or a description, and a plain `toggle-group` when no item has to be selected.
 - Put the primary action last in a row of actions (right on wide screens). On narrow
   screens a row of actions may stack full width.
 - Pass `className` to a component for placement (margin, width, grid or flex position).
@@ -263,24 +276,26 @@ user no information. Do not build these, even when a request or a reference asks
 
 - Text contrast at least 4.5:1, large text and UI parts at least 3:1. Measured on the
   current theme (WCAG 2 ratio, light / dark), each time on the worst part of the surface:
-  - `foreground` on the page (11.9 / 11.1), on glass (14.1 / 11.0), on a floating layer
-    over any picture (12.7 / 9.2), on `muted` (10.2 / 7.9).
-  - `muted-foreground` on the page (5.4 / 6.3), on glass (6.4 / 6.3), on a floating layer
-    (5.8 / 5.3), on `muted` (4.6 / 4.5).
+  - `foreground` on the page (15.9 / 15.0), on glass (17.0 / 11.8), on a floating layer
+    over any picture (14.2 / 9.2), on `muted` (13.7 / 8.4).
+  - `muted-foreground` on the page (6.4 / 8.9), on glass (6.8 / 7.0), on a floating layer
+    (5.7 / 5.4), on `muted` (5.5 / 5.0).
   - `primary-foreground` on `primary` (4.9 / 4.9), on its hover fill (6.2 / 6.2).
-  - On the deep color, the same in both themes: `foreground` (14.4, on glass 9.2),
-    `muted-foreground` (9.0, on glass 6.3, on `muted` on glass 4.9), each state color as
-    text on glass (≥ 5.0), `input` (4.3), `ring` (9.2).
-  - `secondary-foreground` on `secondary` (9.8 / 7.5).
+  - On the deep color, the same in both themes: `foreground` (17.8, on glass 10.3),
+    `muted-foreground` (11.0, on glass 7.0, on `muted` on glass 5.2), each state color as
+    text on glass (≥ 5.6), `input` (5.2, on glass 3.9), `ring` (11.6).
+  - `secondary-foreground` on `secondary` (13.2 / 7.9).
   - `destructive`, `success`, `warning` and `info` as text on the page, glass and a
-    floating layer (≥ 4.5 / ≥ 5.0), and each on its own `-subtle` fill (≥ 4.7 / ≥ 4.7).
-    On `muted`, `destructive` is 3.9 / 4.3: do not write error text on a `muted` fill.
-  - `foreground` on a `-subtle` fill (≥ 12.3 / ≥ 7.6), and the `-foreground` of a state on
-    its solid color (≥ 6.0 / ≥ 7.0).
-  - `input` on the page (3.4 / 3.5). Borders of fields and outline buttons use `input`.
-  - `ring` on the page (4.3 / 5.0).
-  - `primary` on the page is 4.4 / 3.8, and 2.97 on the deep color. It is a fill, not a
-    text color. On the deep color its edge does not show a control: the label does.
+    floating layer (≥ 4.8 / ≥ 5.0), each on its own `-subtle` fill (≥ 4.8 / ≥ 4.7), and on
+    a `muted` fill (≥ 4.7 / ≥ 4.6).
+  - `foreground` on a `-subtle` fill (≥ 13.8 / ≥ 8.9), and the `-foreground` of a state on
+    its solid color (≥ 6.0 / ≥ 7.8).
+  - The `-foreground` of `pink`, `mint` and `yellow` on its tone (≥ 10.1). In light, a tone
+    has under 1.6:1 to the page, so its text carries the meaning, not its edge.
+  - `input` on the page (3.5 / 3.9). Borders of fields and outline buttons use `input`.
+  - `ring` on the page (5.4 / 8.0).
+  - `primary` on the page is 4.4 / 3.8, and 3.6 on the deep color. It is a fill, not a
+    text color.
   - `border` on the page is 1.3 / 1.4. Dividers use `border`. Some chart colors are also
     under 3:1. They are fills for categories, so a chart has labels or a legend.
 - Every control is reachable by keyboard and shows the focus ring (`ring` token). Do not

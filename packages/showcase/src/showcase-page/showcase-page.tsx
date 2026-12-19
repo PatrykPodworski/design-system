@@ -16,6 +16,7 @@ import { Overlays } from "./overlays"
 import { Section } from "./section"
 import { ShowcaseBar } from "./showcase-bar"
 import { ShowcaseHeader } from "./showcase-header"
+import { ToneTiles } from "./tone-tiles"
 
 type ShowcasePageProps = {
   framework: string
@@ -45,6 +46,9 @@ export function ShowcasePage({ framework }: ShowcasePageProps) {
             </Section>
             <Section title="Badges and avatars">
               <BadgeKinds />
+            </Section>
+            <Section title="Tones">
+              <ToneTiles />
             </Section>
             <Section title="Alert">
               <AlertStates />

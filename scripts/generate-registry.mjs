@@ -142,6 +142,9 @@ const OWN_COLORS = new Set([
   ...["success", "warning", "info"].flatMap((name) =>
     ["", "-foreground", "-subtle"].map((suffix) => `--color-${name}${suffix}`)
   ),
+  ...["pink", "mint", "yellow"].flatMap((name) =>
+    ["", "-foreground"].map((suffix) => `--color-${name}${suffix}`)
+  ),
 ])
 
 function buildTheme() {

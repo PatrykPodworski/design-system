@@ -85,6 +85,31 @@ export function FormControls() {
           <ToggleGroupItem value="italic">Italic</ToggleGroupItem>
           <ToggleGroupItem value="underline">Underline</ToggleGroupItem>
         </ToggleGroup>
+        <div className="grid justify-items-start gap-2">
+          <Label id="scope">Scope</Label>
+          <ToggleGroup
+            variant="segmented"
+            size="sm"
+            defaultValue={["global"]}
+            aria-labelledby="scope"
+          >
+            <ToggleGroupItem value="global">Global</ToggleGroupItem>
+            <ToggleGroupItem value="local">Local</ToggleGroupItem>
+            <ToggleGroupItem value="off">Off</ToggleGroupItem>
+          </ToggleGroup>
+        </div>
+        <div className="grid justify-items-start gap-2">
+          <Label id="period">Period</Label>
+          <ToggleGroup
+            variant="segmented"
+            defaultValue={["week"]}
+            aria-labelledby="period"
+          >
+            <ToggleGroupItem value="day">Day</ToggleGroupItem>
+            <ToggleGroupItem value="week">Week</ToggleGroupItem>
+            <ToggleGroupItem value="month">Month</ToggleGroupItem>
+          </ToggleGroup>
+        </div>
       </div>
       <Card size="sm">
         <CardContent>

@@ -13,6 +13,9 @@ export function BadgeKinds() {
       <Badge variant="warning">Warning</Badge>
       <Badge variant="info">Info</Badge>
       <Badge variant="destructive">Destructive</Badge>
+      <Badge variant="pink">Pink</Badge>
+      <Badge variant="mint">Mint</Badge>
+      <Badge variant="yellow">Yellow</Badge>
       <Avatar>
         <AvatarFallback>DS</AvatarFallback>
       </Avatar>

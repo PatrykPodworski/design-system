@@ -18,6 +18,9 @@ const badgeVariants = cva(
         success: "bg-success-subtle text-foreground",
         warning: "bg-warning-subtle text-foreground",
         info: "bg-info-subtle text-foreground",
+        pink: "bg-pink text-pink-foreground",
+        mint: "bg-mint text-mint-foreground",
+        yellow: "bg-yellow text-yellow-foreground",
         outline:
           "border-input bg-transparent text-foreground [a]:hover:bg-muted [a]:hover:text-muted-foreground",
         ghost: "hover:bg-muted hover:text-muted-foreground",

@@ -17,9 +17,9 @@ const weeks = [
 ]
 
 const config = {
-  walk: { label: "Walk", color: "var(--chart-1)" },
+  walk: { label: "Walk", color: "var(--chart-3)" },
   run: { label: "Run", color: "var(--chart-2)" },
-  rest: { label: "Rest", color: "var(--chart-3)" },
+  rest: { label: "Rest", color: "var(--chart-4)" },
 } satisfies ChartConfig
 
 /** A split: each part has its own color, and the legend names it. */
