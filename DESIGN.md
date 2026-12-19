@@ -73,10 +73,13 @@ apps update to the new release tag. An update overwrites local edits.
   including when it follows the system. Never write `dark:` overrides for colors that a
   token already covers.
 - A part of a page can have its own theme, such as a preview in light and in dark. Set
-  `data-theme` on that element and give it `bg-background text-foreground`, because text
-  inherits the color of the page. Calendars, menus, tooltips and other popups render in
+  `data-theme="light"` or `data-theme="dark"` on that element and give it
+  `bg-background text-foreground`, because text inherits the color of the page. Other values
+  of `data-theme` change nothing. Calendars, menus, tooltips and other popups render in
   `body`, so they keep the theme of the page. Do not set `data-theme` on an element with
-  the `deep` class: set it on an element around it.
+  the `deep` class: set it on an element around it. A chart with `theme` colors in its
+  config does not follow a light part of a dark page yet
+  ([#71](https://github.com/PatrykPodworski/design-system/issues/71)).
 - A color the tokens lack (a brand accent, a category color) is a new token: add it to
   the theme in the design-system repository, not to one app.
 

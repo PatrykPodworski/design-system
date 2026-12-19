@@ -101,7 +101,15 @@ function readBlock(css, selector) {
 
 // Splits a selector list at its commas, not at the ones inside parentheses.
 function splitSelectors(list) {
-  return list.split(/,\s*(?![^(]*\))/)
+  const selectors = [""]
+  let depth = 0
+  for (const char of list) {
+    if (char === "(") depth += 1
+    if (char === ")") depth -= 1
+    if (char === "," && depth === 0) selectors.push("")
+    else selectors[selectors.length - 1] += char
+  }
+  return selectors.map((selector) => selector.trim())
 }
 
 // Reads a nested rule (`@media`, `@utility`, `@keyframes`) as the object the CLI expects:
@@ -175,13 +183,8 @@ function readBaseRules(source) {
   const css = source.replace(/\/\*[\s\S]*?\*\//g, "")
   const start = css.indexOf("@layer base {")
   if (start === -1) throw new Error("globals.css: `@layer base` not found")
-  const rules = Object.entries(readRule(css, start).rule).flatMap(
-    ([selectors, rule]) =>
-      // Commas inside parentheses belong to one selector.
-      selectors.split(/,\s*(?![^(]*\))/).map((selector) => [selector, rule])
-  )
   return Object.fromEntries(
-    rules.filter(
+    Object.entries(readRule(css, start).rule).filter(
       ([selector, rule]) =>
         JSON.stringify(rule) !== JSON.stringify(INIT_BASE_RULES[selector])
     )

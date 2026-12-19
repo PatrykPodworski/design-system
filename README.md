@@ -146,7 +146,9 @@ the attribute before first paint, also when the app follows the system setting. 
 `next-themes`, pass `attribute="data-theme"`.
 
 To give one part of a page its own theme, set `data-theme` on that element too.
-[DESIGN.md](DESIGN.md) (Colors) has the rules.
+[DESIGN.md](DESIGN.md) (Colors) has the rules. If your project changes a token in its own
+`:root` rule, change it for `[data-theme="light"]` and `[data-theme="dark"]` too, or that
+part gets the value of the theme.
 
 ### Upgrade from v0.7.0 or older
 
