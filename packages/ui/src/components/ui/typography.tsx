@@ -78,7 +78,7 @@ function Link({ className, render, ...props }: LinkProps) {
     props: mergeProps<"a">(
       {
         className: cn(
-          "rounded-sm text-link underline decoration-1 underline-offset-4 outline-none hover:decoration-2 focus-visible:ring-[3px] focus-visible:ring-ring/50",
+          "text-link underline decoration-1 underline-offset-4 hover:decoration-2",
           className
         ),
       },
@@ -171,7 +171,7 @@ function Prose({ className, ...props }: React.ComponentProps<"div">) {
         "max-w-reading text-base leading-7 text-pretty [&>*+*]:mbs-[var(--flow,--spacing(5))]",
         "[&_:is(h1,h2,h3,h4)]:font-heading [&_:is(h1,h2,h3,h4)]:font-semibold [&_:is(h1,h2,h3,h4)]:text-balance [&_h1]:text-display [&_h2]:text-2xl [&_h3]:text-xl [&_h4]:text-base",
         "[&>:is(h2,h3,h4)]:[--flow:--spacing(10)] [&>:is(h2,h3,h4)+*]:[--flow:--spacing(3)]",
-        "[&_a]:rounded-sm [&_a]:text-link [&_a]:underline [&_a]:decoration-1 [&_a]:underline-offset-4 [&_a]:outline-none [&_a]:hover:decoration-2 [&_a]:focus-visible:ring-[3px] [&_a]:focus-visible:ring-ring/50",
+        "[&_a]:text-link [&_a]:underline [&_a]:decoration-1 [&_a]:underline-offset-4 [&_a]:hover:decoration-2",
         "[&_:is(ul,ol)]:flex [&_:is(ul,ol)]:flex-col [&_:is(ul,ol)]:gap-2 [&_:is(ul,ol)]:ps-5 [&_li]:ps-1 [&_li]:marker:text-muted-foreground [&_ol]:list-decimal [&_ul]:list-disc",
         "[&_blockquote]:border-s-2 [&_blockquote]:border-input [&_blockquote]:ps-5 [&_blockquote]:text-lg",
         "[&_:not(pre)>code]:rounded-sm [&_:not(pre)>code]:bg-muted [&_:not(pre)>code]:px-1.5 [&_:not(pre)>code]:py-0.5 [&_:not(pre)>code]:font-mono [&_:not(pre)>code]:text-[0.875em]",

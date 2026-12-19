@@ -143,6 +143,21 @@ setting, even before any script runs. To choose a theme, set `data-theme="light"
 the attribute before first paint, also when the app follows the system setting. With
 `next-themes`, pass `attribute="data-theme"`.
 
+### Upgrade from v0.7.0 or older
+
+Up to v0.7.0, installing the theme again added second copies of some rules and kept the old
+ones. Now a second install changes nothing. The CLI cannot remove the old rules, so delete
+them once from the main CSS file, before you add the theme with the new tag and
+`--overwrite`:
+
+1. Every `@utility deep { ... }` block. If it stays, its colors win over the new ones.
+2. Every `@media screen { ... }` block with `.deep [data-slot="badge"]` rules.
+3. In `@layer base`, the rules for `code, pre, samp`, and every copy but one of the rule for
+   `button:not(:disabled), [role="button"]:not(:disabled)`.
+
+If a later release renames or drops a rule or a token, the old one stays in the file too. The
+upgrade steps of that release then say what to delete.
+
 ### Upgrade from violet and the deep rose
 
 Releases up to v0.6.0 had a violet ink, violet chart colors and a very dark rose behind page

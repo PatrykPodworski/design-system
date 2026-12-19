@@ -55,7 +55,7 @@ function TagRemove({
       type="button"
       data-slot="tag-remove"
       className={cn(
-        "relative inline-flex size-5 shrink-0 items-center justify-center rounded-4xl text-current/70 outline-none after:absolute after:-inset-2 hover:bg-current/10 hover:text-current focus-visible:ring-[3px] focus-visible:ring-ring/50 active:bg-current/15 disabled:pointer-events-none disabled:opacity-50 [&>svg]:size-3",
+        "relative inline-flex size-5 shrink-0 items-center justify-center rounded-4xl text-current/70 outline-none after:absolute after:-inset-2 hover:bg-current/10 hover:text-current focus-visible:ring-2 focus-visible:ring-ring active:bg-current/15 disabled:pointer-events-none disabled:opacity-50 [&>svg]:size-3",
         className
       )}
       {...props}

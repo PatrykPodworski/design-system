@@ -152,7 +152,7 @@ function TreeItem({ node, depth }: TreeItemProps) {
       aria-expanded={isBranch ? isExpanded : undefined}
       aria-selected={tree.selected === node.id}
       tabIndex={tree.active === node.id ? 0 : -1}
-      className="flex flex-col gap-0.5 outline-none [&:focus-visible>div]:ring-[3px] [&:focus-visible>div]:ring-ring/50 [&[aria-selected=true]>div]:bg-muted [&[aria-selected=true]>div]:font-semibold"
+      className="flex flex-col gap-0.5 outline-none [&:focus-visible>div]:ring-2 [&:focus-visible>div]:ring-ring [&[aria-selected=true]>div]:bg-muted [&[aria-selected=true]>div]:font-semibold"
       onFocus={(event) => {
         if (event.target === event.currentTarget) tree.setActive(node.id)
       }}

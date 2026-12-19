@@ -125,10 +125,32 @@ function readRule(css, start) {
 // The at-rules of the look: print and accessibility settings, glass, the deep color.
 function readAtRules(source) {
   const css = source.replace(/\/\*[\s\S]*?\*\//g, "")
-  const headers = css.matchAll(/^(@(?:media|utility|keyframes) [^{]+?)\s*\{/gm)
+  const headers = css.matchAll(
+    /^(@(?:media|utility|keyframes|layer components)\b[^{]*?)\s*\{/gm
+  )
   return Object.fromEntries(
     [...headers].map((match) => [match[1], readRule(css, match.index).rule])
   )
+}
+
+// The shadcn CLI replaces a rule on the next install only when it finds the same rule in
+// the consumer's CSS file. It never finds an at-rule inside a `@utility`. It compares the
+// text of selectors, and formatters put each selector of a list on its own line.
+function assertReplaceable(rules, parent = "") {
+  for (const [name, rule] of Object.entries(rules)) {
+    if (typeof rule !== "object") continue
+    if (parent.startsWith("@utility") && name.startsWith("@")) {
+      throw new Error(
+        `theme: the CLI duplicates "${name}" inside "${parent}"; use a class in "@layer components"`
+      )
+    }
+    if (!name.startsWith("@") && name.includes(",")) {
+      throw new Error(
+        `theme: the CLI duplicates the selector list "${name}"; write one rule for each selector`
+      )
+    }
+    assertReplaceable(rule, name)
+  }
 }
 
 // Color mappings that `shadcn init` does not create.
@@ -175,7 +197,7 @@ function buildTheme() {
     '[data-theme="dark"]',
   ]
 
-  return {
+  const item = {
     name: "theme",
     type: "registry:theme",
     title: "Theme",
@@ -188,17 +210,17 @@ function buildTheme() {
         themeSelectors.map((selector) => [selector, readBlock(css, selector)])
       ),
       ...readAtRules(css),
-      "@layer base": {
-        'button:not(:disabled), [role="button"]:not(:disabled)': {
-          cursor: "pointer",
-        },
-        "code, pre, samp": {
-          "--tw-tracking": "0",
-          "letter-spacing": "0",
-        },
-      },
+      // `shadcn init --pointer` already writes the pointer cursor for buttons.
+      "@layer base": Object.fromEntries(
+        ["code", "pre", "samp"].map((selector) => [
+          selector,
+          { "--tw-tracking": "0", "letter-spacing": "0" },
+        ])
+      ),
     },
   }
+  assertReplaceable(item.css)
+  return item
 }
 
 // Every font variable the theme defines comes from one of these items.

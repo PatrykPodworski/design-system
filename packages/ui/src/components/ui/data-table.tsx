@@ -105,7 +105,7 @@ function DataTableSortButton({
     <button
       type="button"
       data-slot="data-table-sort"
-      className="-mx-2 inline-flex h-7 items-center gap-1 rounded-md px-2 font-semibold outline-none hover:bg-muted hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50 active:bg-muted data-sorted:text-foreground"
+      className="-mx-2 inline-flex h-7 items-center gap-1 rounded-md px-2 font-semibold outline-none hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring active:bg-muted data-sorted:text-foreground"
       data-sorted={direction ? "" : undefined}
       onClick={onClick}
     >

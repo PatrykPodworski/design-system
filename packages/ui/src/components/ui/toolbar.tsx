@@ -77,7 +77,7 @@ function ToolbarLink({ className, ...props }: ToolbarPrimitive.Link.Props) {
     <ToolbarPrimitive.Link
       data-slot="toolbar-link"
       className={cn(
-        "rounded-4xl px-3 text-sm text-link underline decoration-1 underline-offset-4 outline-none hover:decoration-2 focus-visible:ring-[3px] focus-visible:ring-ring/50",
+        "rounded-4xl px-3 text-sm text-link underline decoration-1 underline-offset-4 outline-none hover:decoration-2 focus-visible:ring-2 focus-visible:ring-ring",
         className
       )}
       {...props}
