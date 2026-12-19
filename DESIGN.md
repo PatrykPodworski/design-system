@@ -252,7 +252,8 @@ user no information. Do not build these, even when a request or a reference asks
   - `border` on the page is 1.3 / 1.4. Dividers use `border`. Some chart colors are also
     under 3:1. They are fills for categories, so a chart has labels or a legend.
 - Every control is reachable by keyboard and shows the focus ring (`ring` token at full
-  strength, not `ring/50`). Do not remove outlines.
+  strength, not `ring/50`). The ring is 2px wide: the border plus `ring-1`, or `ring-2`
+  without a border. Do not remove outlines.
 - Touch targets are at least 44×44px on mobile. Grow the hit area with padding or a
   larger `size` when a control sits on its own.
 - Every form control has a visible label (`FieldLabel` or `Label`). Placeholders are
