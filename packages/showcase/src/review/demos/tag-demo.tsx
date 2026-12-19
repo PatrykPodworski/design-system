@@ -24,6 +24,26 @@ export function TagDemo() {
         <Tag>Grammar</Tag>
         <Tag variant="outline">Grammar</Tag>
       </Variant>
+      <Variant
+        title="Tones"
+        note="Pink, mint and yellow tell kinds apart. They never mean a state."
+      >
+        <Tag variant="pink">Grammar</Tag>
+        <Tag variant="mint">Travel</Tag>
+        <Tag variant="yellow">Food</Tag>
+        <Tag variant="pink">
+          <TagLabel>Grammar</TagLabel>
+          <TagRemove aria-label="Remove Grammar" />
+        </Tag>
+        <Tag variant="mint">
+          <TagLabel>Travel</TagLabel>
+          <TagRemove aria-label="Remove Travel" />
+        </Tag>
+        <Tag variant="yellow">
+          <TagLabel>Food</TagLabel>
+          <TagRemove aria-label="Remove Food" />
+        </Tag>
+      </Variant>
       <Variant title="With an icon">
         <Tag>
           <HashIcon aria-hidden="true" />

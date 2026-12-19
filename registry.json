@@ -66,7 +66,7 @@
         }
       },
       "css": {
-        "@custom-variant dark (&:where([data-theme=\"dark\"], [data-theme=\"dark\"] *))": {},
+        "@custom-variant dark (&:where([data-theme=\"dark\"], [data-theme=\"dark\"] *):not(:where([data-theme=\"dark\"] [data-theme=\"light\"], [data-theme=\"dark\"] [data-theme=\"light\"] *)))": {},
         ":root": {
           "color-scheme": "light dark",
           "--background": "light-dark(oklch(0.962 0.002 255), oklch(0.19 0.002 255))",
