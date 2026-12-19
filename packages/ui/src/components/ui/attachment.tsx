@@ -7,7 +7,7 @@ import { cn } from "cn"
 import { Button } from "#/components/ui/button"
 
 const attachmentVariants = cva(
-  "group/attachment relative flex w-fit max-w-full min-w-0 shrink-0 glass flex-wrap rounded-2xl text-card-foreground transition-colors focus-within:ring-1 focus-within:ring-ring/50 has-[>a,>button]:hover:bg-muted has-[>a,>button]:hover:bg-none data-[state=error]:glass-tint data-[state=error]:bg-destructive-subtle data-[state=idle]:outline data-[state=idle]:-outline-offset-1 data-[state=idle]:outline-input data-[state=idle]:outline-dashed",
+  "group/attachment relative flex w-fit max-w-full min-w-0 shrink-0 glass flex-wrap rounded-2xl text-card-foreground transition-colors focus-within:ring-1 focus-within:ring-ring has-[>a,>button]:hover:bg-muted has-[>a,>button]:hover:bg-none data-[state=error]:glass-tint data-[state=error]:bg-destructive-subtle data-[state=idle]:outline data-[state=idle]:-outline-offset-1 data-[state=idle]:outline-input data-[state=idle]:outline-dashed",
   {
     variants: {
       size: {
