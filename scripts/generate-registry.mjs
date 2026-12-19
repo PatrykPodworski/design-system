@@ -111,7 +111,9 @@ function readRule(css, start) {
     position += token[0].length
     if (token[1]) return { rule, end: position }
     const text = token[2].trim().replace(/\s+/g, " ")
-    if (token[3] === ";") {
+    if (token[3] === ";" && text.startsWith("@")) {
+      rule[text] = {}
+    } else if (token[3] === ";") {
       const colon = text.indexOf(":")
       rule[text.slice(0, colon)] = text.slice(colon + 1).trim()
     } else {
@@ -151,6 +153,32 @@ function assertReplaceable(rules, parent = "") {
     }
     assertReplaceable(rule, name)
   }
+}
+
+// The base rules that `shadcn init --pointer` writes. The theme does not repeat them.
+const INIT_BASE_RULES = {
+  "*": { "@apply border-border outline-ring/50": {} },
+  body: { "@apply bg-background text-foreground": {} },
+  "button:not(:disabled)": { cursor: "pointer" },
+  '[role="button"]:not(:disabled)': { cursor: "pointer" },
+}
+
+// The rules of `@layer base`, one for each selector, see `assertReplaceable`.
+function readBaseRules(source) {
+  const css = source.replace(/\/\*[\s\S]*?\*\//g, "")
+  const start = css.indexOf("@layer base {")
+  if (start === -1) throw new Error("globals.css: `@layer base` not found")
+  const rules = Object.entries(readRule(css, start).rule).flatMap(
+    ([selectors, rule]) =>
+      // Commas inside parentheses belong to one selector.
+      selectors.split(/,\s*(?![^(]*\))/).map((selector) => [selector, rule])
+  )
+  return Object.fromEntries(
+    rules.filter(
+      ([selector, rule]) =>
+        JSON.stringify(rule) !== JSON.stringify(INIT_BASE_RULES[selector])
+    )
+  )
 }
 
 // Color mappings that `shadcn init` does not create.
@@ -210,13 +238,7 @@ function buildTheme() {
         themeSelectors.map((selector) => [selector, readBlock(css, selector)])
       ),
       ...readAtRules(css),
-      // `shadcn init --pointer` already writes the pointer cursor for buttons.
-      "@layer base": Object.fromEntries(
-        ["code", "pre", "samp"].map((selector) => [
-          selector,
-          { "--tw-tracking": "0", "letter-spacing": "0" },
-        ])
-      ),
+      "@layer base": readBaseRules(css),
     },
   }
   assertReplaceable(item.css)
