@@ -268,64 +268,72 @@
 
 /* The deep color behind a page header. The surface is the same in both themes, so each
    token has one value: a build turns `light-dark()` into a fallback that switches only on
-   the root. Paper keeps its white page. */
-@utility deep {
+   the root. Paper keeps its white page. This is not a `@utility`, because the shadcn CLI
+   adds a `@media` inside a `@utility` again on every install. */
+@layer components {
   @media screen {
-    color-scheme: dark;
-    --background: var(--deep);
-    --foreground: oklch(1 0 none);
-    --card: color-mix(in oklab, var(--deep), white 14%);
-    --card-foreground: oklch(1 0 none);
-    --link: oklch(1 0 none);
-    --secondary: oklch(1 0 none / 16%);
-    --secondary-foreground: oklch(1 0 none);
-    --muted: oklch(1 0 none / 12%);
-    --muted-foreground: oklch(1 0 none / 78%);
-    --accent: oklch(1 0 none / 14%);
-    --accent-foreground: oklch(1 0 none);
-    --destructive: oklch(0.83 0.1 25);
-    --destructive-foreground: oklch(0.21 0.058 255);
-    --success: oklch(0.8 0.16 152);
-    --success-foreground: oklch(0.21 0.058 255);
-    --warning: oklch(0.87 0.15 92);
-    --warning-foreground: oklch(0.21 0.058 255);
-    --info: oklch(0.8 0.1 240);
-    --info-foreground: oklch(0.21 0.058 255);
-    --border: oklch(1 0 none / 18%);
-    --input: oklch(1 0 none / 50%);
-    --ring: oklch(0.86 0.06 255);
-    --glass: linear-gradient(
-      165deg,
-      oklch(1 0 none / 18%),
-      oklch(1 0 none / 11%)
-    );
-    --glass-shadow:
-      inset 0 1px 0 oklch(1 0 none / 22%), inset 0 0 0 1px oklch(1 0 none / 9%),
-      0 16px 36px -8px oklch(0 0 none / 45%);
-    background-color: var(--deep);
-    color: var(--foreground);
+    .deep {
+      color-scheme: dark;
+      --background: var(--deep);
+      --foreground: oklch(1 0 none);
+      --card: color-mix(in oklab, var(--deep), white 14%);
+      --card-foreground: oklch(1 0 none);
+      --link: oklch(1 0 none);
+      --secondary: oklch(1 0 none / 16%);
+      --secondary-foreground: oklch(1 0 none);
+      --muted: oklch(1 0 none / 12%);
+      --muted-foreground: oklch(1 0 none / 78%);
+      --accent: oklch(1 0 none / 14%);
+      --accent-foreground: oklch(1 0 none);
+      --destructive: oklch(0.83 0.1 25);
+      --destructive-foreground: oklch(0.21 0.058 255);
+      --success: oklch(0.8 0.16 152);
+      --success-foreground: oklch(0.21 0.058 255);
+      --warning: oklch(0.87 0.15 92);
+      --warning-foreground: oklch(0.21 0.058 255);
+      --info: oklch(0.8 0.1 240);
+      --info-foreground: oklch(0.21 0.058 255);
+      --border: oklch(1 0 none / 18%);
+      --input: oklch(1 0 none / 50%);
+      --ring: oklch(0.86 0.06 255);
+      --glass: linear-gradient(
+        165deg,
+        oklch(1 0 none / 18%),
+        oklch(1 0 none / 11%)
+      );
+      --glass-shadow:
+        inset 0 1px 0 oklch(1 0 none / 22%),
+        inset 0 0 0 1px oklch(1 0 none / 9%),
+        0 16px 36px -8px oklch(0 0 none / 45%);
+      background-color: var(--deep);
+      color: var(--foreground);
+    }
   }
   @media (prefers-reduced-transparency: reduce) {
-    --glass: linear-gradient(var(--card) 0 0);
+    .deep {
+      --glass: linear-gradient(var(--card) 0 0);
+    }
   }
   @media (prefers-contrast: more) {
-    --glass: linear-gradient(var(--card) 0 0);
-    --border: var(--input);
+    .deep {
+      --glass: linear-gradient(var(--card) 0 0);
+      --border: var(--input);
+    }
   }
 }
 
-/* Badges with a state keep their light colors on the deep color. The rules are not nested
-   in the utility, because the shadcn CLI writes a selector inside its `@media` wrongly. */
+/* Badges with a state keep their light colors on the deep color. */
 @media screen {
-  .deep
-    [data-slot="badge"]:is(
-      [data-variant="success"],
-      [data-variant="warning"],
-      [data-variant="info"]
-    ) {
+  .deep [data-slot="badge"][data-variant="success"] {
     --foreground: oklch(0.21 0.058 255);
     --success-subtle: oklch(0.92 0.08 152);
+  }
+  .deep [data-slot="badge"][data-variant="warning"] {
+    --foreground: oklch(0.21 0.058 255);
     --warning-subtle: oklch(0.94 0.09 95);
+  }
+  .deep [data-slot="badge"][data-variant="info"] {
+    --foreground: oklch(0.21 0.058 255);
     --info-subtle: oklch(0.92 0.05 235);
   }
   .deep [data-slot="badge"][data-variant="destructive"] {
