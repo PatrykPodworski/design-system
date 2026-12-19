@@ -339,6 +339,14 @@
   * {
     @apply border-border outline-ring;
   }
+  :focus-visible {
+    outline-width: 2px;
+    outline-style: solid;
+    outline-offset: 1px;
+  }
+  a:focus-visible {
+    border-radius: 4px;
+  }
   body {
     @apply bg-background text-foreground;
   }
