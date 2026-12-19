@@ -15,13 +15,6 @@ import { Variant } from "../variant"
 
 const TOPICS = ["Grammar", "Travel", "Food", "Work"]
 
-// A trial for the review: white text needs a darker tone. The values are not tokens.
-const optionB = [
-  { label: "Grammar", className: "bg-[oklch(0.52_0.15_3)] text-white" },
-  { label: "Travel", className: "bg-[oklch(0.47_0.085_179)] text-white" },
-  { label: "Food", className: "bg-[oklch(0.5_0.105_91)] text-white" },
-]
-
 export function TagDemo() {
   const [topics, setTopics] = React.useState(TOPICS)
 
@@ -50,22 +43,6 @@ export function TagDemo() {
           <TagLabel>Food</TagLabel>
           <TagRemove aria-label="Remove Food" />
         </Tag>
-      </Variant>
-      <Variant
-        title="Option B: white text on darker tones"
-        note="Not in the component yet. White text on the tones above has a contrast below 2:1, so the tones must be darker: here about 6:1. Yellow turns olive."
-      >
-        {optionB.map(({ label, className }) => (
-          <Tag key={label} className={className}>
-            {label}
-          </Tag>
-        ))}
-        {optionB.map(({ label, className }) => (
-          <Tag key={label} className={className}>
-            <TagLabel>{label}</TagLabel>
-            <TagRemove aria-label={`Remove ${label}`} />
-          </Tag>
-        ))}
       </Variant>
       <Variant title="With an icon">
         <Tag>
