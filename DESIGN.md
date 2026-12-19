@@ -69,7 +69,7 @@ apps update to the new release tag. An update overwrites local edits.
   choose a theme; the tokens switch, the markup does not change. Set it on `<html>` only:
   the Vite and Next builds turn `light-dark()` into a fallback that switches only on the
   root, so on a nested element the colors stay and only the `dark:` utilities change. The `deep`
-  utility is the exception: it sets one value for each token. `dark:` utilities match only
+  class is the exception: it sets one value for each token. `dark:` utilities match only
   `data-theme="dark"`, so an app sets `data-theme` on `<html>` before first paint,
   including when it follows the system. Never write `dark:` overrides for colors that a
   token already covers.
