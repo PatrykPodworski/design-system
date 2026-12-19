@@ -115,8 +115,10 @@ For a Vite or Next.js app with Tailwind 4, such as one that has hand-rolled comp
    pnpm dlx shadcn@latest add --yes PatrykPodworski/design-system/button#v1.2.0 PatrykPodworski/design-system/dialog#v1.2.0
    ```
 
-6. To upgrade, run the same `add` commands with the new tag and `--overwrite`, review the
-   diff, and update the tag in `CLAUDE.md` or `AGENTS.md`.
+6. To upgrade, commit your CSS and follow the "Upgrade from" sections below that match your
+   old tag, such as [Upgrade from v0.7.0 or older](#upgrade-from-v070-or-older). Then run
+   the same `add` commands with the new tag and `--overwrite`, review the diff, and update
+   the tag in `CLAUDE.md` or `AGENTS.md`.
 
 ### Pin a version
 
@@ -147,13 +149,15 @@ the attribute before first paint, also when the app follows the system setting. 
 
 Up to v0.7.0, installing the theme again added second copies of some rules and kept the old
 ones. Now a second install changes nothing. The CLI cannot remove the old rules, so delete
-them once from the main CSS file, before you add the theme with the new tag and
-`--overwrite`:
+them once from the main CSS file (`tailwind.css` in `components.json`), before you add the
+theme with the new tag and `--overwrite`:
 
 1. Every `@utility deep { ... }` block. If it stays, its colors win over the new ones.
-2. Every `@media screen { ... }` block with `.deep [data-slot="badge"]` rules.
+2. Every rule with `.deep [data-slot="badge"]` in a top-level `@media screen`. Keep your own
+   rules in that block, and delete the block if it is empty.
 3. In `@layer base`, the rules for `code, pre, samp`, and every copy but one of the rule for
    `button:not(:disabled), [role="button"]:not(:disabled)`.
+4. Every `@custom-variant dark` line. The theme adds the current one.
 
 If a later release renames or drops a rule or a token, the old one stays in the file too. The
 upgrade steps of that release then say what to delete.
