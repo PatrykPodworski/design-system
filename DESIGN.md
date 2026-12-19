@@ -68,13 +68,15 @@ apps update to the new release tag. An update overwrites local edits.
 - Every screen works in light and dark mode. Each color token holds both values in one
   `light-dark()`, and `color-scheme` picks one: without a stored choice the page follows
   the system setting. Set `data-theme="light"` or `data-theme="dark"` on `<html>` to
-  choose a theme; the tokens switch, the markup does not change. Set it on `<html>` only:
-  the Vite and Next builds turn `light-dark()` into a fallback that switches only on the
-  root, so on a nested element the colors stay and only the `dark:` utilities change. The `deep`
-  class is the exception: it sets one value for each token. `dark:` utilities match only
-  `data-theme="dark"`, so an app sets `data-theme` on `<html>` before first paint,
+  choose a theme; the tokens switch, the markup does not change. `dark:` utilities match
+  only `data-theme="dark"`, so an app sets `data-theme` on `<html>` before first paint,
   including when it follows the system. Never write `dark:` overrides for colors that a
   token already covers.
+- A part of a page can have its own theme, such as a preview in light and in dark. Set
+  `data-theme` on that element and give it `bg-background text-foreground`, because text
+  inherits the color of the page. Calendars, menus, tooltips and other popups render in
+  `body`, so they keep the theme of the page. Do not set `data-theme` on an element with
+  the `deep` class: set it on an element around it.
 - A color the tokens lack (a brand accent, a category color) is a new token: add it to
   the theme in the design-system repository, not to one app.
 
