@@ -172,6 +172,7 @@ Pick the component by job:
 | Group of actions                        | `button-group`, or a flex row with `gap-2`              |
 | Text field, multi-line text             | `input`, `textarea`, inside `field`                     |
 | Choice: one of few, one of many, many   | `radio-group`, `select` or `native-select`, `checkbox`  |
+| Choice: one of two to five short labels | `toggle-group` with `variant="segmented"`               |
 | On/off setting                          | `switch`                                                |
 | Number in a range                       | `slider`                                                |
 | Code or passcode                        | `input-otp`, or `input type="password"`                 |
@@ -195,6 +196,9 @@ Pick the component by job:
 
 - One primary (`default` variant) button per view or dialog. Other actions use
   `secondary`, `outline` or `ghost`.
+- A segmented `toggle-group` sets a value, so one item is always selected. Use `size="sm"` in
+  a table row. Use `tabs` to switch between panels, `radio-group` when a choice needs a
+  longer label or a description, and a plain `toggle-group` when no item has to be selected.
 - Put the primary action last in a row of actions (right on wide screens). On narrow
   screens a row of actions may stack full width.
 - Pass `className` to a component for placement (margin, width, grid or flex position).
