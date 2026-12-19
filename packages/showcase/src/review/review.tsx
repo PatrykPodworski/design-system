@@ -1,5 +1,6 @@
 "use client"
 
+import * as React from "react"
 import {
   NativeSelect,
   NativeSelectOption,
@@ -31,6 +32,12 @@ const destinations = [
 /** Pages for deciding on the new components: one page for each, and three sample pages. */
 export function Review({ route }: ReviewProps) {
   const path = route.replace(/\/$/, "")
+
+  // A hash change keeps the scroll position, so the next page would open in its middle.
+  React.useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [path])
+
   const page = pageEntries.find(({ id }) => path === `/review/pages/${id}`)
   const index = entries.findIndex(({ id }) => path === `/review/${id}`)
 

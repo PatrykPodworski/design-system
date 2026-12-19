@@ -29,7 +29,15 @@ export function ReviewEntryView({
         <Text variant="lead">{entry.job}</Text>
         <InlineCode>{entry.id}</InlineCode>
       </div>
-      <DecisionBar entryId={entry.id} title={entry.title} />
+      <DecisionBar
+        entryId={entry.id}
+        title={entry.title}
+        next={
+          next
+            ? { href: `#/review/${next.id}`, title: next.title }
+            : { href: "#/review", title: "all decisions" }
+        }
+      />
       <section className="flex flex-col gap-4">
         <Heading>Variants</Heading>
         <ThemePair>

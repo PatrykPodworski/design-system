@@ -1,5 +1,7 @@
 "use client"
 
+import { ArrowRightIcon } from "lucide-react"
+
 import { Textarea } from "@workspace/ui/components/textarea"
 import {
   ToggleGroup,
@@ -7,23 +9,26 @@ import {
 } from "@workspace/ui/components/toggle-group"
 import { Text } from "@workspace/ui/components/typography"
 
+import { ButtonLink } from "../button-link"
 import { DECISIONS } from "./decisions"
 import { useVerdicts, type Decision } from "./use-verdicts"
 
 type DecisionBarProps = {
   entryId: string
   title: string
+  /** Where the Next button goes: the next entry, or the index after the last one. */
+  next: { href: string; title: string }
 }
 
 /** The reviewer's decision for one entry. It stays at the top of the window. */
-export function DecisionBar({ entryId, title }: DecisionBarProps) {
+export function DecisionBar({ entryId, title, next }: DecisionBarProps) {
   const { verdicts, setVerdict } = useVerdicts()
   const verdict = verdicts[entryId]
 
   return (
     <section
       aria-label={`Decision for ${title}`}
-      className="inset-bs-4 sticky z-20 flex w-full max-w-3xl flex-wrap items-center gap-x-4 gap-y-3 rounded-3xl glass-floating px-4 py-3 print:hidden"
+      className="inset-bs-4 sticky z-20 flex w-full max-w-4xl flex-wrap items-center gap-x-4 gap-y-3 rounded-3xl glass-floating px-4 py-3 print:hidden"
     >
       <Text variant="small" className="font-semibold">
         Decision
@@ -52,6 +57,10 @@ export function DecisionBar({ entryId, title }: DecisionBarProps) {
           setVerdict(entryId, { remarks: event.target.value })
         }
       />
+      <ButtonLink href={next.href} size="sm" aria-label={`Next: ${next.title}`}>
+        Next
+        <ArrowRightIcon data-icon="inline-end" />
+      </ButtonLink>
     </section>
   )
 }
