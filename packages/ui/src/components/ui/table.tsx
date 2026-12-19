@@ -7,7 +7,7 @@ function Table({ className, ...props }: React.ComponentProps<"table">) {
   return (
     <div
       data-slot="table-container"
-      className="relative w-full glass overflow-x-auto rounded-2xl in-data-[slot=card]:rounded-none in-data-[slot=card]:bg-none in-data-[slot=card]:shadow-none"
+      className="relative w-full glass overflow-x-auto rounded-2xl in-data-[slot=card]:rounded-none in-data-[slot=card]:bg-none in-data-[slot=card]:shadow-none in-data-[slot=data-table]:rounded-none in-data-[slot=data-table]:bg-none in-data-[slot=data-table]:shadow-none"
     >
       <table
         data-slot="table"

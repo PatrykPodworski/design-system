@@ -156,6 +156,7 @@ function assertReplaceable(rules, parent = "") {
 // Color mappings that `shadcn init` does not create.
 const OWN_COLORS = new Set([
   "--color-link",
+  "--color-mark",
   "--color-deep",
   "--color-overlay",
   "--color-destructive-foreground",
