@@ -115,8 +115,28 @@ For a Vite or Next.js app with Tailwind 4, such as one that has hand-rolled comp
    pnpm dlx shadcn@latest add --yes PatrykPodworski/design-system/button#v1.2.0 PatrykPodworski/design-system/dialog#v1.2.0
    ```
 
-6. To upgrade, run the same `add` commands with the new tag and `--overwrite`, review the
-   diff, and update the tag in `CLAUDE.md` or `AGENTS.md`.
+6. To upgrade, follow [Upgrade an installed theme](#upgrade-an-installed-theme) before
+   rerunning the `add` commands with the new tag and `--overwrite`. Review the diff,
+   then update the tag in `CLAUDE.md` or `AGENTS.md`.
+
+### Upgrade an installed theme
+
+The shadcn CLI can leave old CSS in place even with `--overwrite`. Before upgrading,
+commit your current CSS, then open the main CSS file named in
+`components.json` (`tailwind.css`). Use `packages/ui/src/styles/globals.css` at your
+**old tag** to identify the rules installed by the theme.
+
+1. Remove the old theme's complete `@utility deep` block, including its nested
+   media queries. Remove its `@utility glass`, `@utility glass-tint`,
+   `@utility glass-floating`, and `@utility font-mono` blocks if present.
+2. Remove the theme's top-level media rules for reduced transparency, increased
+   contrast, and print. Also remove the old `.deep [data-slot="badge"]` rules
+   inside the separate, top-level `@media screen` block. If a media block also
+   contains app styles, remove only the theme rules and keep the app styles.
+3. Install the theme at the new tag with `--overwrite`. Check the diff: each
+   media query inside `@utility deep` should appear once, and the deep badge
+   rules should match the new tag. If you already retried the upgrade, remove
+   all copies of the theme rules above before running it again.
 
 ### Pin a version
 
@@ -150,8 +170,9 @@ headers. The theme now has navy for the ink and the headers, neutral grays, and 
 `pink`, `mint` and `yellow`. [ADR 0006](docs/adr/0006-navy-ink-and-three-tones.md) says why.
 To upgrade a project:
 
-1. Add the theme and every component the project uses with the new tag and `--overwrite`.
-   `badge` has the new variants `pink`, `mint` and `yellow`.
+1. Follow [Upgrade an installed theme](#upgrade-an-installed-theme), then update the
+   components with the new tag and `--overwrite`. `badge` has the new variants
+   `pink`, `mint` and `yellow`.
 2. A split chart now uses `chart-3`, `chart-2`, `chart-4`, `chart-5`, in this order.
    `chart-1` marks only the part that the text is about.
 3. Replace violet and rose values that the project wrote by hand (`oklch(… 285)`,
@@ -163,8 +184,8 @@ Releases up to v0.6.0 had IBM Plex Mono as the code font. The theme now installs
 which is based on it and has ligatures.
 [ADR 0005](docs/adr/0005-lilex-with-ligatures.md) says why. To upgrade a project:
 
-1. Add the theme with the new tag and `--overwrite`. The CLI installs `font-lilex` and sets
-   `--font-mono`.
+1. Follow [Upgrade an installed theme](#upgrade-an-installed-theme). The CLI installs
+   `font-lilex` and sets `--font-mono`.
 2. Delete the `@import` line of `@fontsource/ibm-plex-mono` from the main CSS file, and
    remove the package from `package.json`. The CLI cannot remove them.
 
@@ -173,8 +194,9 @@ which is based on it and has ligatures.
 Commits between v0.5.0 and v0.6.0 had a `backlight` item and a lighter rose with dark
 text. To upgrade a project that pins one of them:
 
-1. Add the theme and every component the project uses with the new tag and `--overwrite`.
-   The main color now has white text, and its hover fill is darker, not lighter.
+1. Follow [Upgrade an installed theme](#upgrade-an-installed-theme), then update the
+   components with the new tag and `--overwrite`. The main color now has white text,
+   and its hover fill is darker, not lighter.
 2. Delete `backlight.tsx` and its use. From the main CSS file delete `--backlight-1`,
    `--backlight-2`, `@utility backlight-pink` and `@utility backlight-violet`. The CLI
    cannot remove them.
