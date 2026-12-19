@@ -162,7 +162,9 @@ theme with the new tag and `--overwrite`:
    rules in that block, and delete the block if it is empty.
 3. In `@layer base`, the rules for `code, pre, samp`, and every copy but one of the rule for
    `button:not(:disabled), [role="button"]:not(:disabled)`.
-4. Every `@custom-variant dark` line. The theme adds the current one.
+
+After you add the theme, keep only the last `@custom-variant dark` line. Do not delete these
+lines before: when there is none, the CLI writes the old one for a `.dark` class again.
 
 If a later release renames or drops a rule or a token, the old one stays in the file too. The
 upgrade steps of that release then say what to delete.
