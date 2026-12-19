@@ -304,6 +304,8 @@ user no information. Do not build these, even when a request or a reference asks
   strength, not `ring/50`). The ring is 2px wide: the border plus `ring-1`, or `ring-2`
   without a border. A link in text, and any element without its own ring, gets a 2px outline
   from the theme. Do not remove outlines.
+- An invalid field has a red border and a red glow. On focus the blue ring replaces the glow
+  and is 2px wide next to the border, which stays red.
 - Touch targets are at least 44×44px on mobile. Grow the hit area with padding or a
   larger `size` when a control sits on its own.
 - Every form control has a visible label (`FieldLabel` or `Label`). Placeholders are
