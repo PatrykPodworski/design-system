@@ -99,8 +99,22 @@ function readBlock(css, selector) {
   )
 }
 
+// Splits a selector list at its commas, not at the ones inside parentheses.
+function splitSelectors(list) {
+  const selectors = [""]
+  let depth = 0
+  for (const char of list) {
+    if (char === "(") depth += 1
+    if (char === ")") depth -= 1
+    if (char === "," && depth === 0) selectors.push("")
+    else selectors[selectors.length - 1] += char
+  }
+  return selectors.map((selector) => selector.trim())
+}
+
 // Reads a nested rule (`@media`, `@utility`, `@keyframes`) as the object the CLI expects:
-// declarations by property, inner rules by selector.
+// declarations by property, inner rules by selector. A selector list becomes one rule for
+// each selector.
 function readRule(css, start) {
   const rule = {}
   let position = css.indexOf("{", start) + 1
@@ -118,7 +132,8 @@ function readRule(css, start) {
       rule[text.slice(0, colon)] = text.slice(colon + 1).trim()
     } else {
       const inner = readRule(css, position - 1)
-      rule[text] = inner.rule
+      const names = text.startsWith("@") ? [text] : splitSelectors(text)
+      for (const name of names) rule[name] = { ...rule[name], ...inner.rule }
       position = inner.end
     }
   }
@@ -168,13 +183,8 @@ function readBaseRules(source) {
   const css = source.replace(/\/\*[\s\S]*?\*\//g, "")
   const start = css.indexOf("@layer base {")
   if (start === -1) throw new Error("globals.css: `@layer base` not found")
-  const rules = Object.entries(readRule(css, start).rule).flatMap(
-    ([selectors, rule]) =>
-      // Commas inside parentheses belong to one selector.
-      selectors.split(/,\s*(?![^(]*\))/).map((selector) => [selector, rule])
-  )
   return Object.fromEntries(
-    rules.filter(
+    Object.entries(readRule(css, start).rule).filter(
       ([selector, rule]) =>
         JSON.stringify(rule) !== JSON.stringify(INIT_BASE_RULES[selector])
     )
@@ -219,11 +229,11 @@ function buildTheme() {
   const darkVariant = css.match(/@custom-variant dark [^;]+/)?.[0]
   if (!darkVariant)
     throw new Error("globals.css: `@custom-variant dark` not found")
-  const themeSelectors = [
-    ":root",
-    '[data-theme="light"]',
-    '[data-theme="dark"]',
-  ]
+  const tokenSelectors = css.match(/^:root,[^{]*(?= \{)/m)?.[0]
+  if (!tokenSelectors)
+    throw new Error("globals.css: the `:root, …` token rule not found")
+  const tokens = readBlock(css, tokenSelectors)
+  const themeSelectors = ['[data-theme="light"]', '[data-theme="dark"]']
 
   const item = {
     name: "theme",
@@ -234,6 +244,9 @@ function buildTheme() {
     cssVars: { theme },
     css: {
       [darkVariant]: {},
+      ...Object.fromEntries(
+        splitSelectors(tokenSelectors).map((selector) => [selector, tokens])
+      ),
       ...Object.fromEntries(
         themeSelectors.map((selector) => [selector, readBlock(css, selector)])
       ),
