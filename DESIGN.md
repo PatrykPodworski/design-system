@@ -246,13 +246,15 @@ user no information. Do not build these, even when a request or a reference asks
   - The `-foreground` of `pink`, `mint` and `yellow` on its tone (≥ 10.1). In light, a tone
     has under 1.6:1 to the page, so its text carries the meaning, not its edge.
   - `input` on the page (3.5 / 3.9). Borders of fields and outline buttons use `input`.
-  - `ring` on the page (5.4 / 8.0).
+  - `ring` on the page (5.4 / 8.0), on `muted` (4.7 / 6.0).
   - `primary` on the page is 4.4 / 3.8, and 3.6 on the deep color. It is a fill, not a
     text color.
   - `border` on the page is 1.3 / 1.4. Dividers use `border`. Some chart colors are also
     under 3:1. They are fills for categories, so a chart has labels or a legend.
-- Every control is reachable by keyboard and shows the focus ring (`ring` token). Do not
-  remove outlines.
+- Every control is reachable by keyboard and shows the focus ring (`ring` token at full
+  strength, not `ring/50`). The ring is 2px wide: the border plus `ring-1`, or `ring-2`
+  without a border. A link in text, and any element without its own ring, gets a 2px outline
+  from the theme. Do not remove outlines.
 - Touch targets are at least 44×44px on mobile. Grow the hit area with padding or a
   larger `size` when a control sits on its own.
 - Every form control has a visible label (`FieldLabel` or `Label`). Placeholders are

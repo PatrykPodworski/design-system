@@ -20,6 +20,19 @@ export default defineConfig([
     },
     rules: {
       "react-refresh/only-export-components": "off",
+      "no-restricted-syntax": [
+        "error",
+        {
+          selector: "Literal[value=/(?<!hover:)ring-ring\\u002F\\d/]",
+          message:
+            "A half-strength focus ring is below 3:1. Use ring-ring. Only a hover ring may be weaker.",
+        },
+        {
+          selector: "Literal[value=/focus[^\\s]*:ring-(3|4|\\[3px\\])(\\s|$)/]",
+          message:
+            "A focus ring is 2px wide: ring-1 next to a border, ring-2 without one.",
+        },
+      ],
     },
   },
 ])
