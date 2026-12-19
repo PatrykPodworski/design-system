@@ -279,11 +279,16 @@ Run one app:
 Press `d` in any app to toggle dark mode.
 
 Each app also has review pages at `#/review` (for example
-http://localhost:5173/#/review). They show one component at a time with all its variants,
-on the page color or on the deep color, and three sample pages built from the components:
-a landing page, a blog post and a report that prints on A4. A new component gets a demo
-in `packages/showcase/src/review/demos/` and an entry in `review-entries.ts`; the showcase
-and the review pages both read that list.
+http://localhost:5173/#/review). One page shows one component: all its variants in light
+and in dark side by side, at least two examples of the component in use, and a decision
+(keep, rework or drop) with remarks. The decisions stay in the browser. The first page
+lists them and copies them as text. Open the review pages on a dev server: a build of the
+Vite or Next app gives both panels the theme of the page, because the build makes
+`light-dark()` switch only on `<html>`. There are also three sample pages built from the
+components: a landing page, a blog post and a report that prints on A4. A new component
+gets a demo in `packages/showcase/src/review/demos/`, two compositions in
+`packages/showcase/src/review/compositions/` and an entry in `review-entries.ts`; the
+showcase and the review pages both read that list.
 
 ### Add or update a component
 

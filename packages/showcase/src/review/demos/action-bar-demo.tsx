@@ -11,6 +11,7 @@ import {
 import { Button } from "@workspace/ui/components/button"
 import { Checkbox } from "@workspace/ui/components/checkbox"
 import { Label } from "@workspace/ui/components/label"
+import { Skeleton } from "@workspace/ui/components/skeleton"
 import { Switch } from "@workspace/ui/components/switch"
 
 import { lessons } from "../lessons"
@@ -52,8 +53,9 @@ function Bar({ count, position, onClear }: BarProps) {
 }
 
 export function ActionBarDemo() {
+  const id = React.useId()
   const [selected, setSelected] = React.useState(["l02", "l03"])
-  const [fixed, setFixed] = React.useState(false)
+  const [fixed, setFixed] = React.useState(true)
 
   const selectedIds = new Set(selected)
 
@@ -71,14 +73,17 @@ export function ActionBarDemo() {
       >
         <div className="relative h-72 w-full max-w-md overflow-y-auto rounded-2xl border">
           <ul className="pbe-16 flex flex-col p-2">
-            {lessons.map(({ id, title }) => (
-              <li key={id} className="flex items-center gap-3 px-3 py-2.5">
+            {lessons.map((lesson) => (
+              <li
+                key={lesson.id}
+                className="flex items-center gap-3 px-3 py-2.5"
+              >
                 <Checkbox
-                  id={`bar-${id}`}
-                  checked={selectedIds.has(id)}
-                  onCheckedChange={(checked) => toggle(id, checked)}
+                  id={`${id}-${lesson.id}`}
+                  checked={selectedIds.has(lesson.id)}
+                  onCheckedChange={(checked) => toggle(lesson.id, checked)}
                 />
-                <Label htmlFor={`bar-${id}`}>{title}</Label>
+                <Label htmlFor={`${id}-${lesson.id}`}>{lesson.title}</Label>
               </li>
             ))}
           </ul>
@@ -91,17 +96,30 @@ export function ActionBarDemo() {
       </Variant>
       <Variant
         title="Fixed to the window"
-        note="The default. Turn it on to see it at the bottom of this window."
+        note="The default. The frame stands for the window: the bar stays at its bottom edge."
       >
-        <div className="flex items-center gap-2">
-          <Switch id="bar-fixed" checked={fixed} onCheckedChange={setFixed} />
-          <Label htmlFor="bar-fixed">Show the fixed bar</Label>
+        <div className="flex w-full max-w-md flex-col gap-3">
+          <div className="flex items-center gap-2">
+            <Switch
+              id={`${id}-fixed`}
+              checked={fixed}
+              onCheckedChange={setFixed}
+            />
+            <Label htmlFor={`${id}-fixed`}>Show the fixed bar</Label>
+          </div>
+          <div className="h-56 overflow-clip rounded-2xl border contain-layout">
+            <div className="flex flex-col gap-3 p-5">
+              <Skeleton className="h-4 w-2/3" />
+              <Skeleton className="h-4 w-full" />
+              <Skeleton className="h-4 w-5/6" />
+            </div>
+            <Bar
+              count={fixed ? 3 : 0}
+              position="fixed"
+              onClear={() => setFixed(false)}
+            />
+          </div>
         </div>
-        <Bar
-          count={fixed ? 3 : 0}
-          position="fixed"
-          onClear={() => setFixed(false)}
-        />
       </Variant>
     </>
   )

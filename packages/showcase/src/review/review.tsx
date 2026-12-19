@@ -11,7 +11,6 @@ import { Link } from "@workspace/ui/components/typography"
 import { componentEntries, pageEntries, tokenEntries } from "./review-entries"
 import { ReviewEntryView } from "./review-entry"
 import { ReviewIndex } from "./review-index"
-import { ReviewNav } from "./review-nav"
 
 type ReviewProps = {
   /** The hash route, such as "/review/tag" or "/review/pages/blog". */
@@ -29,7 +28,7 @@ const destinations = [
   })),
 ]
 
-/** Pages for checking the new components: each one alone, and inside sample pages. */
+/** Pages for deciding on the new components: one page for each, and three sample pages. */
 export function Review({ route }: ReviewProps) {
   const path = route.replace(/\/$/, "")
   const page = pageEntries.find(({ id }) => path === `/review/pages/${id}`)
@@ -48,14 +47,16 @@ export function Review({ route }: ReviewProps) {
   return (
     <TooltipProvider>
       <Toaster>
-        <div className="mx-auto flex max-w-[84rem] flex-wrap items-start gap-x-12 gap-y-6 px-6 py-8 md:py-12">
-          <aside className="lg:inset-bs-8 flex flex-1 basis-52 flex-col gap-6 lg:sticky">
-            <Link href="#/" className="self-start text-sm">
-              Back to the showcase
+        <div className="mx-auto flex max-w-[110rem] flex-col gap-10 px-6 py-6 md:py-8">
+          <nav
+            aria-label="Review"
+            className="flex flex-wrap items-center gap-x-6 gap-y-3"
+          >
+            <Link href="#/review" className="font-semibold">
+              Review
             </Link>
             <NativeSelect
               aria-label="Review page"
-              className="lg:hidden"
               value={path}
               onChange={(event) => {
                 window.location.hash = event.target.value
@@ -67,11 +68,11 @@ export function Review({ route }: ReviewProps) {
                 </NativeSelectOption>
               ))}
             </NativeSelect>
-            <div className="max-lg:hidden">
-              <ReviewNav current={path} />
-            </div>
-          </aside>
-          <main className="min-w-0 flex-999 basis-[36rem]">
+            <Link href="#/" className="ms-auto text-sm">
+              Back to the showcase
+            </Link>
+          </nav>
+          <main className="min-w-0">
             {index === -1 ? (
               <ReviewIndex />
             ) : (

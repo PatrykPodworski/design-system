@@ -1,16 +1,13 @@
 import { ArrowLeftIcon } from "lucide-react"
 
-import { buttonVariants } from "@workspace/ui/components/button"
+import { ButtonLink } from "../../button-link"
 
 /** Leads from a sample page back to the list of review pages. */
 export function BackLink() {
   return (
-    <a
-      href="#/review"
-      className={buttonVariants({ variant: "ghost", size: "sm" })}
-    >
+    <ButtonLink href="#/review" variant="ghost" size="sm">
       <ArrowLeftIcon data-icon="inline-start" />
       Review
-    </a>
+    </ButtonLink>
   )
 }

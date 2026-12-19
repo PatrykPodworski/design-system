@@ -1,16 +1,12 @@
-"use client"
-
-import * as React from "react"
 import { ArrowLeftIcon, ArrowRightIcon } from "lucide-react"
 
-import { buttonVariants } from "@workspace/ui/components/button"
-import {
-  ToggleGroup,
-  ToggleGroupItem,
-} from "@workspace/ui/components/toggle-group"
 import { Heading, InlineCode, Text } from "@workspace/ui/components/typography"
 
+import { DecisionBar } from "./decision-bar"
 import { type ReviewEntry } from "./review-entries"
+import { ThemePair } from "./theme-pair"
+import { Variant } from "./variant"
+import { ButtonLink } from "../button-link"
 
 type ReviewEntryViewProps = {
   entry: ReviewEntry
@@ -18,63 +14,54 @@ type ReviewEntryViewProps = {
   next: ReviewEntry | undefined
 }
 
-/** One component on its own: every variant, on the page color or on the deep color. */
+/** One component on its own page: every variant and its compositions, in both themes. */
 export function ReviewEntryView({
   entry,
   previous,
   next,
 }: ReviewEntryViewProps) {
-  const [surface, setSurface] = React.useState("page")
-  const { Demo } = entry
+  const { Demo, compositions } = entry
 
   return (
-    <div className="flex min-w-0 flex-col gap-10">
-      <div className="flex flex-col gap-4">
-        <div className="flex max-w-reading flex-col gap-3">
-          <Heading level={1}>{entry.title}</Heading>
-          <Text variant="lead">{entry.job}</Text>
-        </div>
-        <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
-          <InlineCode>{entry.id}</InlineCode>
-          <ToggleGroup
-            aria-label="Surface"
-            variant="outline"
-            size="sm"
-            value={[surface]}
-            onValueChange={([value]) => value && setSurface(value)}
-          >
-            <ToggleGroupItem value="page">On the page</ToggleGroupItem>
-            <ToggleGroupItem value="deep">On the deep color</ToggleGroupItem>
-          </ToggleGroup>
-        </div>
+    <div key={entry.id} className="flex min-w-0 flex-col gap-12">
+      <div className="flex max-w-reading flex-col items-start gap-3">
+        <Heading level={1}>{entry.title}</Heading>
+        <Text variant="lead">{entry.job}</Text>
+        <InlineCode>{entry.id}</InlineCode>
       </div>
-      <div
-        key={entry.id}
-        data-surface={surface}
-        className="-m-6 flex flex-col gap-10 rounded-2xl p-6 data-[surface=deep]:deep"
-      >
-        <Demo />
-      </div>
+      <DecisionBar entryId={entry.id} title={entry.title} />
+      <section className="flex flex-col gap-4">
+        <Heading>Variants</Heading>
+        <ThemePair>
+          <Demo />
+        </ThemePair>
+      </section>
+      {compositions.length > 0 && (
+        <section className="flex flex-col gap-4">
+          <Heading>In use</Heading>
+          <ThemePair>
+            {compositions.map(({ title, note, Example }) => (
+              <Variant key={title} title={title} note={note}>
+                <Example />
+              </Variant>
+            ))}
+          </ThemePair>
+        </section>
+      )}
       <div className="pbs-6 flex flex-wrap justify-between gap-3 border-t">
         {previous ? (
-          <a
-            href={`#/review/${previous.id}`}
-            className={buttonVariants({ variant: "outline" })}
-          >
+          <ButtonLink href={`#/review/${previous.id}`} variant="outline">
             <ArrowLeftIcon data-icon="inline-start" />
             {previous.title}
-          </a>
+          </ButtonLink>
         ) : (
           <span />
         )}
         {next && (
-          <a
-            href={`#/review/${next.id}`}
-            className={buttonVariants({ variant: "outline" })}
-          >
+          <ButtonLink href={`#/review/${next.id}`} variant="outline">
             {next.title}
             <ArrowRightIcon data-icon="inline-end" />
-          </a>
+          </ButtonLink>
         )}
       </div>
     </div>

@@ -30,15 +30,16 @@ function sampleFiles() {
 }
 
 export function FileUploadDemo() {
+  const id = React.useId()
   const [rejected, setRejected] = React.useState<string[]>([])
 
   return (
     <>
       <Variant title="One file">
         <Field className="w-full max-w-sm">
-          <FieldLabel htmlFor="upload-one">Placement test</FieldLabel>
+          <FieldLabel htmlFor={`${id}-upload-one`}>Placement test</FieldLabel>
           <FileUpload>
-            <FileUploadDropzone inputProps={{ id: "upload-one" }} />
+            <FileUploadDropzone inputProps={{ id: `${id}-upload-one` }} />
             <FileUploadList />
           </FileUpload>
         </Field>
@@ -48,7 +49,7 @@ export function FileUploadDemo() {
         note="Images and PDF files up to 2 MB. Drop another type to see the error."
       >
         <Field className="w-full max-w-sm" data-invalid={rejected.length > 0}>
-          <FieldLabel htmlFor="upload-many">Homework</FieldLabel>
+          <FieldLabel htmlFor={`${id}-upload-many`}>Homework</FieldLabel>
           <FileUpload
             multiple
             accept="image/*,.pdf"
@@ -58,7 +59,7 @@ export function FileUploadDemo() {
           >
             <FileUploadDropzone
               inputProps={{
-                id: "upload-many",
+                id: `${id}-upload-many`,
                 "aria-invalid": rejected.length > 0,
               }}
             />
@@ -78,22 +79,22 @@ export function FileUploadDemo() {
       </Variant>
       <Variant title="With files">
         <Field className="w-full max-w-sm">
-          <FieldLabel htmlFor="upload-filled">Homework</FieldLabel>
+          <FieldLabel htmlFor={`${id}-upload-filled`}>Homework</FieldLabel>
           <FileUpload multiple defaultValue={sampleFiles()}>
-            <FileUploadDropzone inputProps={{ id: "upload-filled" }} />
+            <FileUploadDropzone inputProps={{ id: `${id}-upload-filled` }} />
             <FileUploadList />
           </FileUpload>
         </Field>
       </Variant>
       <Variant title="Disabled">
         <Field className="w-full max-w-sm" data-disabled>
-          <FieldLabel htmlFor="upload-disabled">Homework</FieldLabel>
+          <FieldLabel htmlFor={`${id}-upload-disabled`}>Homework</FieldLabel>
           <FileUpload
             multiple
             disabled
             defaultValue={sampleFiles().slice(0, 1)}
           >
-            <FileUploadDropzone inputProps={{ id: "upload-disabled" }} />
+            <FileUploadDropzone inputProps={{ id: `${id}-upload-disabled` }} />
             <FileUploadList />
           </FileUpload>
         </Field>

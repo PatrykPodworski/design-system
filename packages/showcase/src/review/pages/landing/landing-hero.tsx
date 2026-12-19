@@ -1,4 +1,4 @@
-import { Button, buttonVariants } from "@workspace/ui/components/button"
+import { Button } from "@workspace/ui/components/button"
 import {
   Card,
   CardContent,
@@ -17,6 +17,8 @@ import { PageHeader } from "@workspace/ui/components/page-header"
 import { ProgressCircle } from "@workspace/ui/components/progress-circle"
 import { Heading, Text } from "@workspace/ui/components/typography"
 
+import { ButtonLink } from "../../../button-link"
+
 export function LandingHero() {
   return (
     <PageHeader>
@@ -30,15 +32,12 @@ export function LandingHero() {
             course brings back the words you forget.
           </Text>
           <div className="flex flex-wrap gap-3">
-            <a
-              href="#trial"
-              className={buttonVariants({ variant: "secondary" })}
-            >
+            <ButtonLink href="#trial" variant="secondary">
               Book a trial lesson
-            </a>
-            <a href="#plan" className={buttonVariants({ variant: "outline" })}>
+            </ButtonLink>
+            <ButtonLink href="#plan" variant="outline">
               See the plan
-            </a>
+            </ButtonLink>
           </div>
         </div>
         <Card className="flex-1 basis-80">

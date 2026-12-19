@@ -1,5 +1,7 @@
-import { Button, buttonVariants } from "@workspace/ui/components/button"
+import { Button } from "@workspace/ui/components/button"
 import { PageBar } from "@workspace/ui/components/page-bar"
+
+import { ButtonLink } from "../button-link"
 
 /** The bar at the top of the showcase page. */
 export function ShowcaseBar() {
@@ -8,12 +10,9 @@ export function ShowcaseBar() {
       <div className="mx-auto flex max-w-page items-center justify-between">
         <span className="font-semibold">Design system</span>
         <div className="flex items-center gap-2">
-          <a
-            href="#/review"
-            className={buttonVariants({ variant: "ghost", size: "sm" })}
-          >
+          <ButtonLink href="#/review" variant="ghost" size="sm">
             Review pages
-          </a>
+          </ButtonLink>
           <Button size="sm">Install</Button>
         </div>
       </div>
