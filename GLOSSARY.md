@@ -9,7 +9,7 @@ A visual or copy pattern that is common in generated UIs and gives the user no i
 _Avoid_: AI slop, generic AI look, vibe-coded style
 
 **Ink**:
-The violet color of text, from which the lines and grays are made.
+The navy color of text in the light theme. In the dark theme text is near white.
 _Avoid_: neutral, black
 
 **Glass**:
@@ -17,5 +17,9 @@ The see-through surface of a box that holds content, with a bright edge and a so
 _Avoid_: frosted, blur, glassmorphism
 
 **Deep color**:
-The very dark rose behind the head of a page, the same in light and dark.
-_Avoid_: hero color, brand background, burgundy
+The navy behind the head of a page, the same in light and dark.
+_Avoid_: hero color, brand background
+
+**Tone**:
+Pink, mint or yellow: a color that tells kinds apart and never means a state.
+_Avoid_: accent, brand color, category color

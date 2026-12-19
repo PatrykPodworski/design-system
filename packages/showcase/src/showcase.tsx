@@ -116,6 +116,7 @@ import {
 
 import { AlertStates } from "./alert-states"
 import { ChartKinds } from "./chart-kinds"
+import { ToneTiles } from "./tone-tiles"
 
 const fruits = [
   { label: "Apple", value: "apple" },
@@ -224,10 +225,17 @@ export function Showcase({ framework }: { framework: string }) {
               <Badge variant="warning">Warning</Badge>
               <Badge variant="info">Info</Badge>
               <Badge variant="destructive">Destructive</Badge>
+              <Badge variant="pink">Pink</Badge>
+              <Badge variant="mint">Mint</Badge>
+              <Badge variant="yellow">Yellow</Badge>
               <Avatar>
                 <AvatarFallback>DS</AvatarFallback>
               </Avatar>
               <Spinner />
+            </Section>
+
+            <Section title="Tones">
+              <ToneTiles />
             </Section>
 
             <Section title="Alert">
