@@ -28,9 +28,16 @@ export default defineConfig([
             "A half-strength focus ring is below 3:1. Use ring-ring. Only a hover ring may be weaker.",
         },
         {
-          selector: "Literal[value=/focus[^\\s]*:ring-(3|4|\\[3px\\])(\\s|$)/]",
+          selector:
+            "Literal[value=/(^|\\s)(?!\\S*not-)\\S*focus\\S*:ring-(3|4|\\[3px\\])(\\s|$)/]",
           message:
             "A focus ring is 2px wide: ring-1 next to a border, ring-2 without one.",
+        },
+        {
+          selector:
+            "Literal[value=/(^|\\s)(?!\\S*not-)\\S*invalid\\S*:ring-(destructive|3|\\[3px\\])/]",
+          message:
+            "The red ring of an invalid field hides the focus ring. Show it only without focus, for example not-focus-visible:aria-invalid:ring-destructive/20.",
         },
       ],
     },
