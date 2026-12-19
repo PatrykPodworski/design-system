@@ -83,6 +83,25 @@ export function StatDemo() {
           </Stat>
         </StatGroup>
       </Variant>
+      <Variant
+        title="Group that wraps"
+        note="Five numbers in a narrow box. The last row has fewer numbers and keeps its lines."
+      >
+        <StatGroup className="w-full max-w-lg">
+          {[
+            ["Lessons done", "14"],
+            ["Average score", "86%"],
+            ["New words", "42"],
+            ["Days in a row", "9"],
+            ["Mistakes per lesson", "7.2"],
+          ].map(([label, value]) => (
+            <Stat key={label}>
+              <StatLabel>{label}</StatLabel>
+              <StatValue>{value}</StatValue>
+            </Stat>
+          ))}
+        </StatGroup>
+      </Variant>
       <Variant title="Group in a card">
         <Card className="w-full max-w-lg">
           <CardHeader>

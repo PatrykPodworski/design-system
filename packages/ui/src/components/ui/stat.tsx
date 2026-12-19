@@ -21,7 +21,9 @@ function StatGroup({
       )}
       {...props}
     >
-      <div className="-ms-px -mbs-px grid grid-cols-[repeat(auto-fit,minmax(min(100%,11rem),1fr))] *:data-[slot=stat]:border-s *:data-[slot=stat]:border-t *:data-[slot=stat]:p-6">
+      {/* The lines are at the end of each cell, and the box cuts off the last ones. A last
+          row with fewer numbers then still has a full line above it. */}
+      <div className="-me-px -mbe-px grid grid-cols-[repeat(auto-fit,minmax(min(100%,11rem),1fr))] *:data-[slot=stat]:border-e *:data-[slot=stat]:border-b *:data-[slot=stat]:p-6">
         {children}
       </div>
     </div>
