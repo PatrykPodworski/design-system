@@ -22,7 +22,7 @@ function NumberFieldGroup({
     <NumberFieldPrimitive.Group
       data-slot="number-field-group"
       className={cn(
-        "flex h-9 w-full items-stretch overflow-clip rounded-md border border-input bg-card/60 text-base transition-colors focus-within:border-ring focus-within:ring-1 focus-within:ring-ring has-aria-invalid:border-destructive has-aria-invalid:ring-[3px] has-aria-invalid:ring-destructive/20 md:text-sm dark:has-aria-invalid:border-destructive/50 dark:has-aria-invalid:ring-destructive/40 data-disabled:pointer-events-none data-disabled:opacity-50",
+        "flex h-9 w-full items-stretch overflow-clip rounded-md border border-input bg-card/60 text-base transition-colors focus-within:border-ring focus-within:ring-1 focus-within:ring-ring has-aria-invalid:border-destructive not-focus-within:has-aria-invalid:ring-[3px] not-focus-within:has-aria-invalid:ring-destructive/20 has-aria-invalid:focus-within:ring-2 md:text-sm dark:not-focus-within:has-aria-invalid:ring-destructive/40 data-disabled:pointer-events-none data-disabled:opacity-50",
         className
       )}
       {...props}

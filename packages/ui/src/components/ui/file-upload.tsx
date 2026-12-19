@@ -146,7 +146,7 @@ function FileUploadDropzone({
       data-slot="file-upload-dropzone"
       data-dragging={dragging || undefined}
       className={cn(
-        "flex cursor-pointer flex-col items-center gap-2 rounded-2xl border border-dashed border-input bg-card/60 px-6 py-8 text-center text-sm text-muted-foreground transition-colors hover:bg-muted has-focus-visible:border-ring has-focus-visible:ring-1 has-focus-visible:ring-ring has-disabled:pointer-events-none has-disabled:opacity-50 has-aria-invalid:border-destructive data-dragging:border-ring data-dragging:bg-muted [&>svg]:size-5",
+        "flex cursor-pointer flex-col items-center gap-2 rounded-2xl border border-dashed border-input bg-card/60 px-6 py-8 text-center text-sm text-muted-foreground transition-colors hover:bg-muted has-focus-visible:border-ring has-focus-visible:ring-1 has-focus-visible:ring-ring has-disabled:pointer-events-none has-disabled:opacity-50 has-aria-invalid:border-destructive has-aria-invalid:has-focus-visible:ring-2 data-dragging:border-ring data-dragging:bg-muted [&>svg]:size-5",
         className
       )}
       onDragOver={(event) => {

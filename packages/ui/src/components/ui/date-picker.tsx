@@ -42,7 +42,7 @@ function DatePickerTrigger({
       data-slot="date-picker-trigger"
       data-placeholder={empty || undefined}
       className={cn(
-        "flex h-9 w-full items-center justify-between gap-2 rounded-md border border-input bg-card/60 px-3 text-base whitespace-nowrap tabular-nums transition-colors outline-none focus-visible:border-ring focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-[3px] aria-invalid:ring-destructive/20 data-placeholder:text-muted-foreground md:text-sm dark:hover:bg-card dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40",
+        "flex h-9 w-full items-center justify-between gap-2 rounded-md border border-input bg-card/60 px-3 text-base whitespace-nowrap tabular-nums transition-colors outline-none focus-visible:border-ring focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive not-focus-visible:aria-invalid:ring-[3px] not-focus-visible:aria-invalid:ring-destructive/20 aria-invalid:focus-visible:ring-2 data-placeholder:text-muted-foreground md:text-sm dark:hover:bg-card dark:not-focus-visible:aria-invalid:ring-destructive/40",
         className
       )}
       {...props}
