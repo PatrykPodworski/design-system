@@ -36,7 +36,7 @@ export function NumberFieldOrder() {
   const total = (places ?? 0) * PRICE
 
   return (
-    <Card className="w-full">
+    <Card className="w-full max-w-sm">
       <CardHeader>
         <CardTitle>Give the course as a gift</CardTitle>
         <CardDescription>
