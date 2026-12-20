@@ -12,6 +12,8 @@ type TagsInputProps = Omit<
   value?: string[]
   defaultValue?: string[]
   onValueChange?: (value: string[]) => void
+  /** Names the remove button of a tag for a screen reader. */
+  removeLabel?: (tag: string) => string
 }
 
 /** A field that holds free-text tags. Enter or a comma adds one, Backspace removes the last. Pasted text with commas adds several. */
@@ -20,6 +22,7 @@ function TagsInput({
   value,
   defaultValue = [],
   onValueChange,
+  removeLabel = (tag) => `Remove ${tag}`,
   name,
   disabled,
   "aria-invalid": invalid,
@@ -74,7 +77,7 @@ function TagsInput({
         <Tag key={tag}>
           <TagLabel>{tag}</TagLabel>
           <TagRemove
-            aria-label={`Remove ${tag}`}
+            aria-label={removeLabel(tag)}
             disabled={disabled}
             onClick={() => commit(tags.filter((other) => other !== tag))}
           />

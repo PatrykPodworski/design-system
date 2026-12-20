@@ -174,7 +174,7 @@ function ToastIcon({ type }: { type: string | undefined }) {
   )
 }
 
-function ToastList() {
+function ToastList({ closeLabel }: { closeLabel: string }) {
   const { toasts } = ToastPrimitive.useToastManager()
 
   return toasts.map((toastItem) => (
@@ -186,23 +186,31 @@ function ToastList() {
           <ToastDescription />
         </div>
         <ToastAction />
-        <ToastClose />
+        <ToastClose aria-label={closeLabel} />
       </ToastContent>
     </Toast>
   ))
 }
 
+type ToasterProps = ToastPrimitive.Provider.Props & {
+  closeLabel?: string
+  /** Names the region with the toasts for a screen reader. */
+  viewportLabel?: string
+}
+
 function Toaster({
   children,
   toastManager = toast,
+  closeLabel = "Close toast",
+  viewportLabel = "Notifications",
   ...props
-}: ToastPrimitive.Provider.Props) {
+}: ToasterProps) {
   return (
     <ToastProvider toastManager={toastManager} {...props}>
       {children}
       <ToastPortal>
-        <ToastViewport>
-          <ToastList />
+        <ToastViewport aria-label={viewportLabel}>
+          <ToastList closeLabel={closeLabel} />
         </ToastViewport>
       </ToastPortal>
     </ToastProvider>

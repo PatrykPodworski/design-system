@@ -37,6 +37,26 @@ type DataTableColumn<Row> = {
   align?: "start" | "end"
 }
 
+type DataTableLabels = {
+  previousPage: string
+  nextPage: string
+  page: (page: number, pageCount: number) => string
+  selectAll: string
+  selectRow: (rowLabel: string) => string
+  selected: (count: number, total: number) => string
+}
+
+function withDefaultLabels({
+  previousPage = "Previous page",
+  nextPage = "Next page",
+  page = (number, pageCount) => `Page ${number} of ${pageCount}`,
+  selectAll = "Select all rows",
+  selectRow = (rowLabel) => `Select ${rowLabel}`,
+  selected = (count, total) => `${count} of ${total} selected`,
+}: Partial<DataTableLabels> = {}): DataTableLabels {
+  return { previousPage, nextPage, page, selectAll, selectRow, selected }
+}
+
 type DataTableProps<Row> = {
   columns: DataTableColumn<Row>[]
   rows: Row[]
@@ -53,6 +73,8 @@ type DataTableProps<Row> = {
   /** Splits the rows into pages of this size. */
   pageSize?: number
   empty?: React.ReactNode
+  /** Replaces the English text of the controls. Labels left out stay in English. */
+  labels?: Partial<DataTableLabels>
   className?: string
 }
 
@@ -119,22 +141,22 @@ type DataTablePagerProps = {
   page: number
   pageCount: number
   onPageChange: (page: number) => void
+  labels: DataTableLabels
 }
 
 function DataTablePager({
   page,
   pageCount,
   onPageChange,
+  labels,
 }: DataTablePagerProps) {
   return (
     <div className="ms-auto flex items-center gap-2">
-      <span className="tabular-nums">
-        Page {page + 1} of {pageCount}
-      </span>
+      <span className="tabular-nums">{labels.page(page + 1, pageCount)}</span>
       <Button
         variant="outline"
         size="icon-sm"
-        aria-label="Previous page"
+        aria-label={labels.previousPage}
         className="print:hidden"
         disabled={page === 0}
         onClick={() => onPageChange(page - 1)}
@@ -144,7 +166,7 @@ function DataTablePager({
       <Button
         variant="outline"
         size="icon-sm"
-        aria-label="Next page"
+        aria-label={labels.nextPage}
         className="print:hidden"
         disabled={page >= pageCount - 1}
         onClick={() => onPageChange(page + 1)}
@@ -169,8 +191,10 @@ function DataTable<Row>({
   onSelectedChange,
   pageSize,
   empty = "Nothing to show.",
+  labels,
   className,
 }: DataTableProps<Row>) {
+  const text = withDefaultLabels(labels)
   const [sort, setSort] = React.useState(defaultSort)
   const [requestedPage, setRequestedPage] = React.useState(0)
   const [innerSelected, setInnerSelected] = React.useState(defaultSelected)
@@ -212,7 +236,7 @@ function DataTable<Row>({
             {selectable && (
               <TableHead className="w-0 print:hidden">
                 <Checkbox
-                  aria-label="Select all rows"
+                  aria-label={text.selectAll}
                   checked={allSelected}
                   indeterminate={chosen.length > 0 && !allSelected}
                   onCheckedChange={(checked) =>
@@ -269,7 +293,7 @@ function DataTable<Row>({
                 {selectable && (
                   <TableCell className="w-0 print:hidden">
                     <Checkbox
-                      aria-label={`Select ${rowLabel(row)}`}
+                      aria-label={text.selectRow(rowLabel(row))}
                       checked={isSelected}
                       onCheckedChange={(checked) => toggleRow(id, checked)}
                     />
@@ -301,7 +325,7 @@ function DataTable<Row>({
         >
           {selectable && (
             <span aria-live="polite" className="tabular-nums print:hidden">
-              {chosen.length} of {rows.length} selected
+              {text.selected(chosen.length, rows.length)}
             </span>
           )}
           {paged && (
@@ -309,6 +333,7 @@ function DataTable<Row>({
               page={page}
               pageCount={pageCount}
               onPageChange={setRequestedPage}
+              labels={text}
             />
           )}
         </div>
@@ -317,4 +342,9 @@ function DataTable<Row>({
   )
 }
 
-export { DataTable, type DataTableColumn, type DataTableSort }
+export {
+  DataTable,
+  type DataTableColumn,
+  type DataTableLabels,
+  type DataTableSort,
+}

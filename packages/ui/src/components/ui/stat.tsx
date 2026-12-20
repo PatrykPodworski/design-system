@@ -94,12 +94,15 @@ const TREND_NAMES = {
 type StatChangeProps = React.ComponentProps<"div"> &
   VariantProps<typeof statChangeVariants> & {
     trend: keyof typeof TREND_ICONS
+    /** Names the trend for a screen reader. */
+    trendLabel?: string
   }
 
 /** `trend` is the direction. `tone` says if that direction is good or bad. */
 function StatChange({
   className,
   trend,
+  trendLabel = TREND_NAMES[trend],
   tone = "neutral",
   children,
   ...props
@@ -114,7 +117,7 @@ function StatChange({
       {...props}
     >
       <Icon aria-hidden="true" />
-      <span className="sr-only">{TREND_NAMES[trend]}</span>
+      <span className="sr-only">{trendLabel}</span>
       {children}
     </div>
   )
