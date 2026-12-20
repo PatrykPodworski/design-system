@@ -188,7 +188,16 @@ function FileUploadDropzone({
   )
 }
 
-function FileUploadList({ className, ...props }: React.ComponentProps<"ul">) {
+type FileUploadListProps = React.ComponentProps<"ul"> & {
+  /** Names the remove button of a file for a screen reader. */
+  removeLabel?: (file: File) => string
+}
+
+function FileUploadList({
+  className,
+  removeLabel = (file) => `Remove ${file.name}`,
+  ...props
+}: FileUploadListProps) {
   const upload = useFileUpload()
   if (upload.files.length === 0) return null
 
@@ -217,7 +226,7 @@ function FileUploadList({ className, ...props }: React.ComponentProps<"ul">) {
           <Button
             variant="ghost"
             size="icon-sm"
-            aria-label={`Remove ${file.name}`}
+            aria-label={removeLabel(file)}
             disabled={upload.disabled}
             onClick={() => upload.removeFile(file)}
           >

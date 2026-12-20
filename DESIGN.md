@@ -314,6 +314,9 @@ user no information. Do not build these, even when a request or a reference asks
 - Every form control has a visible label (`FieldLabel` or `Label`). Placeholders are
   examples, not labels.
 - Icon-only buttons have an `aria-label`. Decorative icons are `aria-hidden`.
+- The text that components have of their own is English. On a page in another language,
+  replace it: pass `aria-label` or children, or the prop for that text, such as
+  `closeLabel` of `dialog` or `labels` of `data-table`.
 - Respect `prefers-reduced-motion`: no motion that carries meaning without a static
   alternative.
 - Do not use color as the only signal. Pair it with text or an icon.

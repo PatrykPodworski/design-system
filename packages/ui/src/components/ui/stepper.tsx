@@ -47,12 +47,21 @@ function StepperItem({ className, state, ...props }: StepperItemProps) {
   )
 }
 
+type StepperIndicatorProps = React.ComponentProps<"span"> & {
+  /** A screen reader says it before the title of a complete step. */
+  completeLabel?: string
+  /** A screen reader says it before the title of the current step. */
+  currentLabel?: string
+}
+
 /** Holds the number of the step. A complete step shows a check in its place. */
 function StepperIndicator({
   className,
+  completeLabel = "Done:",
+  currentLabel = "Current:",
   children,
   ...props
-}: React.ComponentProps<"span">) {
+}: StepperIndicatorProps) {
   return (
     <span
       data-slot="stepper-indicator"
@@ -71,10 +80,10 @@ function StepperIndicator({
       />
       <span className="sr-only">
         <span className="hidden group-data-[state=complete]/step:inline">
-          Done:
+          {completeLabel}
         </span>
         <span className="hidden group-data-[state=current]/step:inline">
-          Current:
+          {currentLabel}
         </span>
       </span>
     </span>
