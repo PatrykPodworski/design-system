@@ -9,8 +9,8 @@
       "title": "Theme",
       "description": "Color, radius, glass and font tokens of the design system.",
       "registryDependencies": [
-        "PatrykPodworski/design-system/font-nunito",
-        "PatrykPodworski/design-system/font-lilex"
+        "PatrykPodworski/design-system/font-nunito#v0.9.1",
+        "PatrykPodworski/design-system/font-lilex#v0.9.1"
       ],
       "cssVars": {
         "theme": {
@@ -464,7 +464,7 @@
       "title": "Agent rules",
       "description": "A Claude Code rule (.claude/rules/design-system.md) that points agents to DESIGN.md, which it installs too.",
       "registryDependencies": [
-        "PatrykPodworski/design-system/design-doc"
+        "PatrykPodworski/design-system/design-doc#v0.9.1"
       ],
       "files": [
         {
@@ -480,8 +480,8 @@
       "title": "Starter",
       "description": "The theme, DESIGN.md and the agent rule in one install. Add components separately.",
       "registryDependencies": [
-        "PatrykPodworski/design-system/theme",
-        "PatrykPodworski/design-system/design-rules"
+        "PatrykPodworski/design-system/theme#v0.9.1",
+        "PatrykPodworski/design-system/design-rules#v0.9.1"
       ]
     },
     {
@@ -522,7 +522,7 @@
         "cn"
       ],
       "registryDependencies": [
-        "PatrykPodworski/design-system/button"
+        "PatrykPodworski/design-system/button#v0.9.1"
       ],
       "files": [
         {
@@ -570,7 +570,7 @@
         "cn"
       ],
       "registryDependencies": [
-        "PatrykPodworski/design-system/button"
+        "PatrykPodworski/design-system/button#v0.9.1"
       ],
       "files": [
         {
@@ -652,7 +652,7 @@
         "cn"
       ],
       "registryDependencies": [
-        "PatrykPodworski/design-system/separator"
+        "PatrykPodworski/design-system/separator#v0.9.1"
       ],
       "files": [
         {
@@ -687,7 +687,7 @@
         "react-day-picker"
       ],
       "registryDependencies": [
-        "PatrykPodworski/design-system/button"
+        "PatrykPodworski/design-system/button#v0.9.1"
       ],
       "files": [
         {
@@ -720,7 +720,7 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "PatrykPodworski/design-system/button"
+        "PatrykPodworski/design-system/button#v0.9.1"
       ],
       "files": [
         {
@@ -770,7 +770,7 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "PatrykPodworski/design-system/button"
+        "PatrykPodworski/design-system/button#v0.9.1"
       ],
       "files": [
         {
@@ -803,8 +803,8 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "PatrykPodworski/design-system/button",
-        "PatrykPodworski/design-system/input-group"
+        "PatrykPodworski/design-system/button#v0.9.1",
+        "PatrykPodworski/design-system/input-group#v0.9.1"
       ],
       "files": [
         {
@@ -823,8 +823,8 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "PatrykPodworski/design-system/dialog",
-        "PatrykPodworski/design-system/input-group"
+        "PatrykPodworski/design-system/dialog#v0.9.1",
+        "PatrykPodworski/design-system/input-group#v0.9.1"
       ],
       "files": [
         {
@@ -872,9 +872,9 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "PatrykPodworski/design-system/button",
-        "PatrykPodworski/design-system/checkbox",
-        "PatrykPodworski/design-system/table"
+        "PatrykPodworski/design-system/button#v0.9.1",
+        "PatrykPodworski/design-system/checkbox#v0.9.1",
+        "PatrykPodworski/design-system/table#v0.9.1"
       ],
       "files": [
         {
@@ -893,8 +893,8 @@
         "react-day-picker"
       ],
       "registryDependencies": [
-        "PatrykPodworski/design-system/calendar",
-        "PatrykPodworski/design-system/popover"
+        "PatrykPodworski/design-system/calendar#v0.9.1",
+        "PatrykPodworski/design-system/popover#v0.9.1"
       ],
       "files": [
         {
@@ -913,7 +913,7 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "PatrykPodworski/design-system/button"
+        "PatrykPodworski/design-system/button#v0.9.1"
       ],
       "files": [
         {
@@ -991,8 +991,8 @@
         "cn"
       ],
       "registryDependencies": [
-        "PatrykPodworski/design-system/label",
-        "PatrykPodworski/design-system/separator"
+        "PatrykPodworski/design-system/label#v0.9.1",
+        "PatrykPodworski/design-system/separator#v0.9.1"
       ],
       "files": [
         {
@@ -1010,7 +1010,7 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "PatrykPodworski/design-system/button"
+        "PatrykPodworski/design-system/button#v0.9.1"
       ],
       "files": [
         {
@@ -1043,9 +1043,9 @@
         "cn"
       ],
       "registryDependencies": [
-        "PatrykPodworski/design-system/button",
-        "PatrykPodworski/design-system/input",
-        "PatrykPodworski/design-system/textarea"
+        "PatrykPodworski/design-system/button#v0.9.1",
+        "PatrykPodworski/design-system/input#v0.9.1",
+        "PatrykPodworski/design-system/textarea#v0.9.1"
       ],
       "files": [
         {
@@ -1095,7 +1095,7 @@
         "cn"
       ],
       "registryDependencies": [
-        "PatrykPodworski/design-system/separator"
+        "PatrykPodworski/design-system/separator#v0.9.1"
       ],
       "files": [
         {
@@ -1158,7 +1158,7 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "PatrykPodworski/design-system/dropdown-menu"
+        "PatrykPodworski/design-system/dropdown-menu#v0.9.1"
       ],
       "files": [
         {
@@ -1177,7 +1177,7 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "PatrykPodworski/design-system/button"
+        "PatrykPodworski/design-system/button#v0.9.1"
       ],
       "files": [
         {
@@ -1285,7 +1285,7 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "PatrykPodworski/design-system/button"
+        "PatrykPodworski/design-system/button#v0.9.1"
       ],
       "files": [
         {
@@ -1349,7 +1349,7 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "PatrykPodworski/design-system/button"
+        "PatrykPodworski/design-system/button#v0.9.1"
       ],
       "files": [
         {
@@ -1444,7 +1444,7 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "PatrykPodworski/design-system/button"
+        "PatrykPodworski/design-system/button#v0.9.1"
       ],
       "files": [
         {
@@ -1464,13 +1464,13 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "PatrykPodworski/design-system/button",
-        "PatrykPodworski/design-system/input",
-        "PatrykPodworski/design-system/separator",
-        "PatrykPodworski/design-system/sheet",
-        "PatrykPodworski/design-system/skeleton",
-        "PatrykPodworski/design-system/tooltip",
-        "PatrykPodworski/design-system/use-mobile"
+        "PatrykPodworski/design-system/button#v0.9.1",
+        "PatrykPodworski/design-system/input#v0.9.1",
+        "PatrykPodworski/design-system/separator#v0.9.1",
+        "PatrykPodworski/design-system/sheet#v0.9.1",
+        "PatrykPodworski/design-system/skeleton#v0.9.1",
+        "PatrykPodworski/design-system/tooltip#v0.9.1",
+        "PatrykPodworski/design-system/use-mobile#v0.9.1"
       ],
       "files": [
         {
@@ -1623,7 +1623,7 @@
         "cn"
       ],
       "registryDependencies": [
-        "PatrykPodworski/design-system/tag"
+        "PatrykPodworski/design-system/tag#v0.9.1"
       ],
       "files": [
         {
@@ -1670,7 +1670,7 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "PatrykPodworski/design-system/button"
+        "PatrykPodworski/design-system/button#v0.9.1"
       ],
       "files": [
         {
@@ -1689,7 +1689,7 @@
         "cn"
       ],
       "registryDependencies": [
-        "PatrykPodworski/design-system/toggle"
+        "PatrykPodworski/design-system/toggle#v0.9.1"
       ],
       "files": [
         {
@@ -1723,7 +1723,7 @@
         "cn"
       ],
       "registryDependencies": [
-        "PatrykPodworski/design-system/button"
+        "PatrykPodworski/design-system/button#v0.9.1"
       ],
       "files": [
         {
@@ -1756,7 +1756,7 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "PatrykPodworski/design-system/collapsible"
+        "PatrykPodworski/design-system/collapsible#v0.9.1"
       ],
       "files": [
         {
@@ -1801,7 +1801,7 @@
       "name": "use-highlighted-code",
       "type": "registry:hook",
       "registryDependencies": [
-        "PatrykPodworski/design-system/highlighter"
+        "PatrykPodworski/design-system/highlighter#v0.9.1"
       ],
       "files": [
         {
